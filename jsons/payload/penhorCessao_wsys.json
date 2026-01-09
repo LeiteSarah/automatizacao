@@ -1,0 +1,103 @@
+{
+    "NM_Report": "Validação de Pagamento Contrato e Penhor",
+    "ColumnsReport": [
+        {
+            "column": "ID_Penhor",
+            "description": "Código"
+        },
+        {
+            "column": "Nr_Contrato",
+            "description": "Contrato"
+        },
+        {
+            "column": "TP_Penhor",
+            "description": "Tipo Penhor"
+        },
+        {
+            "column": "CD_CliforCredor",
+            "description": "Código Cliente/Fornecedor"
+        },
+        {
+            "column": "NM_CliforCredor",
+            "description": "Cliente/Fornecedor"
+        },
+        {
+            "column": "CD_Banco",
+            "description": "Banco"
+        },
+        {
+            "column": "DS_Banco",
+            "description": "Descrição Banco"
+        },
+        {
+            "column": "Nr_Agencia",
+            "description": "Agência",
+            "format": {
+                "type": "Text"
+            }
+        },
+        {
+            "column": "Nr_Conta",
+            "description": "Conta",
+            "format": {
+                "type": "Text"
+            }
+        },
+        {
+            "column": "TP_Amortiz",
+            "description": "Tipo de Amortização"
+        },
+        {
+            "column": "DT_Pagto",
+            "description": "Data de Pagamento"
+        },
+        {
+            "column": "CD_Moeda",
+            "description": "Moeda"
+        },
+        {
+            "column": "VL_Referencia",
+            "description": "Valor Referência"
+        },
+        {
+            "column": "LoginUsr",
+            "description": "Login Edição"
+        },
+        {
+            "column": "DS_Observacao",
+            "description": "Observação"
+        }
+    ],
+    "ID_Penhor": "",
+    "Nr_Contrato": "",
+    "CD_CliforCredor": "",
+    "TP_Penhor": "",
+    "Translate": [
+        {
+            "Field": "TP_Penhor",
+            "TranslatedCondition": [
+                {
+                    "Condition": "P",
+                    "Translated": "Penhor Bancário"
+                },
+                {
+                    "Condition": "S",
+                    "Translated": "Cessão Crédito"
+                }
+            ]
+        },
+        {
+            "Field": "TP_Amortiz",
+            "TranslatedCondition": [
+                {
+                    "Condition": "P",
+                    "Translated": "Programação"
+                },
+                {
+                    "Condition": "A",
+                    "Translated": "Adiantamento"
+                }
+            ]
+        }
+    ]
+}

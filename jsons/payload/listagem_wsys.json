@@ -1,0 +1,384 @@
+{
+    "ColumnsReport": [
+        {
+            "column": "GRAOS.RELATORIOLISTAGEMDECONTRATOS.REPORT.TITLE",
+            "description": "Listagem de Contratos"
+        },
+        {
+            "column": "GRAOS.RELATORIOLISTAGEMDECONTRATOS.REPORT.NR_CONTRATO",
+            "description": "Contrato"
+        },
+        {
+            "column": "GRAOS.RELATORIOLISTAGEMDECONTRATOS.REPORT._NR_CONTRATO_ORIGEM",
+            "description": "Contrato de Origem"
+        },
+        {
+            "column": "GRAOS.RELATORIOLISTAGEMDECONTRATOS.REPORT.CD_EMPRESA",
+            "description": "Código da Empresa"
+        },
+        {
+            "column": "GRAOS.RELATORIOLISTAGEMDECONTRATOS.REPORT.NM_EMPRESA",
+            "description": "Nome da Empresa"
+        },
+        {
+            "column": "GRAOS.RELATORIOLISTAGEMDECONTRATOS.REPORT.CD_CLIFOR",
+            "description": "Código do Cliente/Fornecedor"
+        },
+        {
+            "column": "GRAOS.RELATORIOLISTAGEMDECONTRATOS.REPORT.NM_CLIFOR",
+            "description": "Nome do Cliente/Fornecedor"
+        },
+        {
+            "column": "GRAOS.RELATORIOLISTAGEMDECONTRATOS.REPORT.TP_FRETE",
+            "description": "Tipo de Frete"
+        },
+        {
+            "column": "GRAOS.RELATORIOLISTAGEMDECONTRATOS.REPORT.DS_PRODUTO",
+            "description": "Produto"
+        },
+        {
+            "column": "GRAOS.RELATORIOLISTAGEMDECONTRATOS.REPORT.ESTADO_ORIGEM",
+            "description": "Estado Origem"
+        },
+        {
+            "column": "GRAOS.RELATORIOLISTAGEMDECONTRATOS.REPORT.NM_ARMAZEM",
+            "description": "Armazém"
+        },
+        {
+            "column": "GRAOS.RELATORIOLISTAGEMDECONTRATOS.REPORT.TP_MOVIMENTO",
+            "description": "Tipo de Movimento"
+        },
+        {
+            "column": "GRAOS.RELATORIOLISTAGEMDECONTRATOS.REPORT.TP_CONTRATO",
+            "description": "Tipo de Contrato"
+        },
+        {
+            "column": "GRAOS.RELATORIOLISTAGEMDECONTRATOS.REPORT.ST_RE",
+            "description": "RE"
+        },
+        {
+            "column": "GRAOS.RELATORIOLISTAGEMDECONTRATOS.REPORT.ST_DIFERIDO",
+            "description": "Diferido"
+        },
+        {
+            "column": "GRAOS.RELATORIOLISTAGEMDECONTRATOS.REPORT.DT_ABERTURA",
+            "description": "Data de Abertura"
+        },
+        {
+            "column": "GRAOS.RELATORIOLISTAGEMDECONTRATOS.REPORT.DT_INIENTR",
+            "description": "Data Início Entrega"
+        },
+        {
+            "column": "GRAOS.RELATORIOLISTAGEMDECONTRATOS.REPORT.DT_FINENTR",
+            "description": "Data Final Entrega"
+        },
+        {
+            "column": "GRAOS.RELATORIOLISTAGEMDECONTRATOS.REPORT.SAFRA",
+            "description": "Safra"
+        },
+        {
+            "column": "GRAOS.RELATORIOLISTAGEMDECONTRATOS.REPORT.ST_REGISTRO",
+            "description": "Status"
+        },
+        {
+            "column": "GRAOS.RELATORIOLISTAGEMDECONTRATOS.REPORT.ST_GMO",
+            "description": "GMO"
+        },
+        {
+            "column": "GRAOS.RELATORIOLISTAGEMDECONTRATOS.REPORT.DS_UNIDADE",
+            "description": "Unidade"
+        },
+        {
+            "column": "GRAOS.RELATORIOLISTAGEMDECONTRATOS.REPORT.QTD_CONTRATO",
+            "description": "Quantidade do Contrato"
+        },
+        {
+            "column": "GRAOS.RELATORIOLISTAGEMDECONTRATOS.REPORT.QTD_TOTALFIXO",
+            "description": "Quantidade Total Fixo"
+        },
+        {
+            "column": "GRAOS.RELATORIOLISTAGEMDECONTRATOS.REPORT.QTD_ENTREGA_FISICO",
+            "description": "Quantidade Entrega Físico"
+        },
+        {
+            "column": "GRAOS.RELATORIOLISTAGEMDECONTRATOS.REPORT.QTD_A_ENTREGAR",
+            "description": "Quantidade a Entregar"
+        },
+        {
+            "column": "GRAOS.RELATORIOLISTAGEMDECONTRATOS.REPORT.QTD_PROGRAMADA_PGTO",
+            "description": "Quantidade Programada de Pagamento"
+        },
+        {
+            "column": "GRAOS.RELATORIOLISTAGEMDECONTRATOS.REPORT.QTD_PROCESSADA",
+            "description": "Quantidade Processada"
+        },
+        {
+            "column": "GRAOS.RELATORIOLISTAGEMDECONTRATOS.REPORT.QTD_A_PAGAR",
+            "description": "Quantidade a Pagar"
+        },
+        {
+            "column": "GRAOS.RELATORIOLISTAGEMDECONTRATOS.REPORT.QTD_ORIGINAL",
+            "description": "Quantidade Original"
+        },
+        {
+            "column": "GRAOS.RELATORIOLISTAGEMDECONTRATOS.REPORT.QTD_ENTREGUE_FISCAL",
+            "description": "Quantidade Entregue Fiscal"
+        },
+        {
+            "column": "GRAOS.RELATORIOLISTAGEMDECONTRATOS.REPORT.QTD_COMPLEMENTO",
+            "description": "Quantidade Complemento"
+        },
+        {
+            "column": "GRAOS.RELATORIOLISTAGEMDECONTRATOS.REPORT.QTD_DEVOLUCAO",
+            "description": "Quantidade de Devolução"
+        },
+        {
+            "column": "GRAOS.RELATORIOLISTAGEMDECONTRATOS.REPORT.MOEDA",
+            "description": "Moeda"
+        },
+        {
+            "column": "GRAOS.RELATORIOLISTAGEMDECONTRATOS.REPORT.VL_FIXO",
+            "description": "Valor Fixo"
+        },
+        {
+            "column": "GRAOS.RELATORIOLISTAGEMDECONTRATOS.REPORT.DT_PGTO",
+            "description": "Data de Pagamento"
+        },
+        {
+            "column": "GRAOS.RELATORIOLISTAGEMDECONTRATOS.REPORT.DS_LOCALRETIRADA",
+            "description": "Local de Retirada"
+        },
+        {
+            "column": "GRAOS.RELATORIOLISTAGEMDECONTRATOS.REPORT.PS_CADENCIADIARIA_TN",
+            "description": "Quantidade Cadência Diária (TN)"
+        },
+        {
+            "column": "GRAOS.RELATORIOLISTAGEMDECONTRATOS.REPORT.LOGIN",
+            "description": "Login"
+        },
+        {
+            "column": "GRAOS.RELATORIOLISTAGEMDECONTRATOS.REPORT.NM_NEGOCIADOR",
+            "description": "Negociador"
+        },
+        {
+            "column": "GRAOS.RELATORIOLISTAGEMDECONTRATOS.REPORT.NM_CORRETORA",
+            "description": "Corretora"
+        },
+        {
+            "column": "GRAOS.RELATORIOLISTAGEMDECONTRATOS.REPORT.ID_LOCAL_ED_TRANSBORDO",
+            "description": "Local E/D Transbordo"
+        },
+        {
+            "column": "GRAOS.RELATORIOLISTAGEMDECONTRATOS.REPORT.NM_LOCAL_ED_TRANSBORDO",
+            "description": "Nome Local E/D Transbordo"
+        },
+        {
+            "column": "GRAOS.RELATORIOLISTAGEMDECONTRATOS.REPORT._CD_CLIFOR_TRANSBORDO",
+            "description": "Código do Cliente/Fornecedor de Transbordo"
+        },
+        {
+            "column": "GRAOS.RELATORIOLISTAGEMDECONTRATOS.REPORT._NM_CLIFOR_TRANSBORDO",
+            "description": "Nome do Cliente/Fornecedor de Transbordo"
+        },
+        {
+            "column": "GRAOS.RELATORIOLISTAGEMDECONTRATOS.REPORT.VL_PEDIDOBARTER",
+            "description": "Valor do Pedido Barter"
+        },
+        {
+            "column": "GLOBAL.LABEL.SAIDA",
+            "description": "Saída"
+        },
+        {
+            "column": "GLOBAL.LABEL.ENTRADA",
+            "description": "Entrada"
+        },
+        {
+            "column": "GLOBAL.LABEL.ATIVO",
+            "description": "Ativo"
+        },
+        {
+            "column": "GLOBAL.LABEL.CANCELADO",
+            "description": "Cancelado"
+        },
+        {
+            "column": "GRAOS.RELATORIOLISTAGEMDECONTRATOS.REPORT.CIF",
+            "description": "CIF"
+        },
+        {
+            "column": "GRAOS.RELATORIOLISTAGEMDECONTRATOS.REPORT.FOB",
+            "description": "FOB"
+        },
+        {
+            "column": "GRAOS.RELATORIOLISTAGEMDECONTRATOS.REPORT.PORTO",
+            "description": "CIF Porto"
+        },
+        {
+            "column": "GRAOS.RELATORIOLISTAGEMDECONTRATOS.REPORT.CARS",
+            "description": "CARs Relacionados"
+        },
+        {
+            "column": "GRAOS.RELATORIOLISTAGEMDECONTRATOS.REPORT.ST_NEGOCIACAODIRETA",
+            "description": "Negociação Direta"
+        },
+        {
+            "column": "GRAOS.RELATORIOLISTAGEMDECONTRATOS.LABEL.ST_NEGOCIACAODIRETA_N",
+            "description": "Não"
+        },
+        {
+            "column": "GRAOS.RELATORIOLISTAGEMDECONTRATOS.LABEL.ST_NEGOCIACAODIRETA_S",
+            "description": "Sim"
+        },
+        {
+            "column": "GLOBAL.LABEL.SIM",
+            "description": "Sim"
+        },
+        {
+            "column": "GLOBAL.LABEL.NAO",
+            "description": "Não"
+        },
+        {
+            "column": "GRAOS.CONTRATOS.BOLETAFIXAR.FixoSojaVerde",
+            "description": "Fixo Verde"
+        },
+        {
+            "column": "GRAOS.CONTRATOS.BOLETAFIXAR.FixoDisponivel",
+            "description": "Fixo DisponÍvel"
+        },
+        {
+            "column": "GRAOS.CONTRATOS.BOLETAFIXAR.FixoFuturo",
+            "description": "Fixo Futuro"
+        },
+        {
+            "column": "GRAOS.CONTRATOS.BOLETAFIXAR.AFixarCAD",
+            "description": "A Fixar C/ AD"
+        },
+        {
+            "column": "GRAOS.CONTRATOS.BOLETAFIXAR.FixarSAD",
+            "description": "A Fixar S/ AD"
+        },
+        {
+            "column": "GRAOS.CONTRATOS.BOLETAFIXAR.Balcao",
+            "description": "Balcão"
+        },
+        {
+            "column": "GRAOS.CONTRATOS.BOLETAFIXAR.OFFSHORE_PHISICAL",
+            "description": "OFFSHORE PHYSICAL"
+        },
+        {
+            "column": "GRAOS.CONTRATOS.BOLETAFIXAR.OFFSHORE_PAPER",
+            "description": "OFFSHORE PAPER"
+        },
+        {
+            "column": "GRAOS.CONTRATOS.BOLETAFIXAR.SobraAZProprio",
+            "description": "Sobra em AZ Próprio"
+        },
+        {
+            "column": "GRAOS.CONTRATOS.LABEL.COM_RE",
+            "description": "c/ RE"
+        },
+        {
+            "column": "GRAOS.CONTRATOS.LABEL.SEM_RE",
+            "description": "s/ RE"
+        },
+        {
+            "column": "GRAOS.RELATORIOLISTAGEMDECONTRATOS.REPORT.TABELADESCONTO",
+            "description": "Tabela Desconto"
+        },
+        {
+            "column": "GRAOS.RELATORIOLISTAGEMDECONTRATOS.REPORT.ST_CADENCIA",
+            "description": "Cadência"
+        },
+        {
+            "column": "GRAOS.RELATORIOLISTAGEMDECONTRATOS.REPORT.NM_LOCALCOLETA",
+            "description": "Local de Coleta"
+        },
+        {
+            "column": "GRAOS.RELATORIOLISTAGEMDECONTRATOS.REPORT.NM_LOCALDESTINO",
+            "description": "Local de Destino"
+        },
+        {
+            "column": "GRAOS.CONTRATOS.BOLETAFIXAR.PAYER",
+            "description": "Payer"
+        },
+        {
+            "column": "GRAOS.RELATORIOLISTAGEMDECONTRATOS.REPORT.ST_LANCTOAVULSO",
+            "description": "Avulso?"
+        },
+        {
+            "column": "GRAOS.CONTRATOS.BOLETAFIXAR.NRCONTRATOOLDBIZ",
+            "description": "Contrato Original Old Biz"
+        },
+        {
+            "column": "GRAOS.RELATORIOLISTAGEMDECONTRATOS.REPORT.ST_NEGOCIACAOCONFIRMADA",
+            "description": "Negociação Confirmada?"
+        },
+        {
+            "column": "COMPONENTS.INCOTERM.FOB",
+            "description": "FOB"
+        },
+        {
+            "column": "COMPONENTS.INCOTERM.CIFARM",
+            "description": "CIF Armazém"
+        },
+        {
+            "column": "COMPONENTS.INCOTERM.CIFTRANSB",
+            "description": "CIF Transbordo"
+        },
+        {
+            "column": "COMPONENTS.INCOTERM.CIFTRANSF",
+            "description": "CIF Transferido"
+        },
+        {
+            "column": "COMPONENTS.INCOTERM.CIFPORTO",
+            "description": "CIF Porto"
+        },
+        {
+            "column": "COMPONENTS.INCOTERM.CIF_VENDA",
+            "description": "CIF Venda"
+        },
+        {
+            "column": "COMPONENTS.INCOTERM.CIF_VENDATRANSFERIDO",
+            "description": "CIF Venda Transferido"
+        },
+        {
+            "column": "COMPONENTS.INCOTERM.CIF_PORTOTRANSFERIDO",
+            "description": "CIF Porto Transferido"
+        },
+        {
+            "column": "COMPONENTS.INCOTERM.FOB_VENDA",
+            "description": "Fob Venda"
+        },
+        {
+            "column": "COMPONENTS.INCOTERM.CIP",
+            "description": "CIP - Santos"
+        },
+        {
+            "column": "COMPONENTS.INCOTERM.FCA",
+            "description": "FCA"
+        },
+        {
+            "column": "COMPONENTS.INCOTERM.CIF",
+            "description": "CIF"
+        },
+        {
+            "column": "GRAOS.RELATORIOLISTAGEMDECONTRATOS.REPORT.DT_CAD",
+            "description": "Data Confirmação"
+        },
+        {
+            "column": "GRAOS.RELATORIOLISTAGEMDECONTRATOS.REPORT.USUARIO",
+            "description": "Usuário"
+        }
+    ],
+    "Lang": "br",
+    "output": "xlsx",
+    "CD_Produto": null,
+    "CD_Clifor": null,
+    "TP_Contrato": null,
+    "AnoSafra": null,
+    "TP_Movimento": null,
+    "DT_Inicio": "2010-01-01",
+    "DT_Final": "2010-01-01",
+    "CD_Empresa": null,
+    "ST_Registro": "",
+    "Nr_Contrato": null
+    }

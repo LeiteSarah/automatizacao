@@ -1,0 +1,183 @@
+{
+    "NM_Report": "Notas Fiscais - Entrada/Saída",
+    "ColumnsReport": [
+        {
+            "column": "Nr_LanctoFiscal",
+            "description": "Lancto Fiscal"
+        },
+        {
+            "column": "Nr_NotaFiscal",
+            "description": "Número Nota Fiscal"
+        },
+        {
+            "column": "DS_Modelo",
+            "description": "Modelo"
+        },
+        {
+            "column": "Tp_Movimento",
+            "description": "Tipo Movimento"
+        },
+        {
+            "column": "NM_Empresa",
+            "description": "Empresa"
+        },
+        {
+            "column": "DT_Emissao",
+            "description": "Data de Emissão",
+            "format": {
+                "type": "DateTime"
+            }
+        },
+        {
+            "column": "DT_SaiEnt",
+            "description": "Data de Movimentação",
+            "format": {
+                "type": "DateTime"
+            }
+        },
+        {
+            "column": "DT_Estorno",
+            "description": "Data de Estorno",
+            "format": {
+                "type": "DateTime"
+            }
+        },
+        {
+            "column": "DT_Cad",
+            "description": "Data de Cadastro",
+            "format": {
+                "type": "DateTime"
+            }
+        },
+        {
+            "column": "NM_Clifor",
+            "description": "Cliente / Fornecedor"
+        },
+        {
+            "column": "CD_Sit",
+            "description": "Situação"
+        },
+        {
+            "column": "Tp_Nota",
+            "description": "Tipo Nota"
+        },
+        {
+            "column": "Nr_Serie",
+            "description": "Série"
+        },
+        {
+            "column": "NM_Transportadora",
+            "description": "Trasportadora"
+        },
+        {
+            "column": "Chave_Acesso_NFE",
+            "description": "Chave de Acesso"
+        },
+        {
+            "column": "VL_Total_Nota",
+            "description": "Valor Total da Nota Fiscal",
+            "format": {
+                "type": "Number"
+            }
+        },
+        {
+            "column": "Nr_LanctoFiscal_Reversao",
+            "description": "Lancto Fiscal Reversão"
+        },
+        {
+            "column": "Nr_LanctoFiscal_Revertida",
+            "description": "Lancto Fiscal Revertida"
+        },
+        {
+            "column": "ST_DoctoReversivel",
+            "description": "Documento Reversível?"
+        },
+        {
+            "column": "QTD_Total_Nota",
+            "description": "Quantidade"
+        }
+    ],
+    "Nr_LanctoFiscal": null,
+    "CD_Empresa": "",
+    "Tp_Movimento": "",
+    "DT_EmissaoDe": "2024-01-01",
+    "DT_EmissaoAte": "2024-01-01",
+    "DT_SaiEntDe": "",
+    "DT_SaiEntAte": "",
+    "Chave_Acesso_NFE": "",
+    "Nr_Contrato": null,
+    "Nr_Pedido": null,
+    "CD_Clifor": "",
+    "CD_Transportadora": "",
+    "Tp_Nota": "",
+    "CD_Sit": "",
+    "ST_Registro": "",
+    "CD_CondPGTO": "",
+    "CD_Modelo": "",
+    "sortOrder": "asc",
+    "sortField": "CD_Empresa",
+    "pageNumber": 1,
+    "pageSize": 20,
+    "Translate": [
+        {
+            "Field": "Tp_Nota",
+            "TranslatedCondition": [
+                {
+                    "Condition": "P",
+                    "Translated": "Própria"
+                },
+                {
+                    "Condition": "T",
+                    "Translated": "Terceiro"
+                }
+            ]
+        },
+        {
+            "Field": "ST_DoctoReversivel",
+            "TranslatedCondition": [
+                {
+                    "Condition": "S",
+                    "Translated": "Sim"
+                },
+                {
+                    "Condition": "N",
+                    "Translated": "Não"
+                }
+            ]
+        },
+        {
+            "Field": "CD_Sit",
+            "TranslatedCondition": [
+                {
+                    "Condition": "100",
+                    "Translated": "Autorizada"
+                },
+                {
+                    "Condition": "103",
+                    "Translated": "Transmitida"
+                },
+                {
+                    "Condition": "102",
+                    "Translated": "Inutilizada"
+                },
+                {
+                    "Condition": "C",
+                    "Translated": "Cancelada"
+                }
+            ]
+        },
+        {
+            "Field": "Tp_Movimento",
+            "TranslatedCondition": [
+                {
+                    "Condition": "E",
+                    "Translated": "Entrada"
+                },
+                {
+                    "Condition": "S",
+                    "Translated": "Saída"
+                }
+            ]
+        }
+    ]
+}

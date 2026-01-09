@@ -1,0 +1,147 @@
+{
+    "CD_Produto": "",
+    "AnoSafra": "",
+    "sortOrder": "asc",
+    "sortField": "CD_Produto",
+    "pageNumber": 1,
+    "pageSize": 20,
+    "Output": "xlsx",
+    "ColumnsReport": [
+        {
+            "column": "FINANCEIRO.RELTRAVAMENTOCAMBIO.TITLE.CARD",
+            "description": "Relatório Travamento de Câmbio"
+        },
+        {
+            "column": "FINANCEIRO.RELTRAVAMENTOCAMBIO.REPORT.ID_TRAVAMENTO",
+            "description": "Travamento"
+        },
+        {
+            "column": "FINANCEIRO.RELTRAVAMENTOCAMBIO.REPORT.ID_FIXACAO",
+            "description": "Fixação"
+        },
+        {
+            "column": "FINANCEIRO.RELTRAVAMENTOCAMBIO.REPORT.CD_EMPRESA",
+            "description": "Código Empresa"
+        },
+        {
+            "column": "FINANCEIRO.RELTRAVAMENTOCAMBIO.REPORT.CD_CLIFOR",
+            "description": "Código Clifor"
+        },
+        {
+            "column": "FINANCEIRO.RELTRAVAMENTOCAMBIO.REPORT.QTD_CONTRATO",
+            "description": "Quantidade Contrato"
+        },
+        {
+            "column": "FINANCEIRO.RELTRAVAMENTOCAMBIO.REPORT.ANOSAFRA",
+            "description": "Safra"
+        },
+        {
+            "column": "FINANCEIRO.RELTRAVAMENTOCAMBIO.REPORT.CD_PRODUTO",
+            "description": "Produto"
+        },
+        {
+            "column": "FINANCEIRO.RELTRAVAMENTOCAMBIO.REPORT.DS_PRODUTO",
+            "description": "Descrição Produto"
+        },
+        {
+            "column": "FINANCEIRO.RELTRAVAMENTOCAMBIO.REPORT.CD_UNIDQTD",
+            "description": "Código Unidade"
+        },
+        {
+            "column": "FINANCEIRO.RELTRAVAMENTOCAMBIO.REPORT.NR_CONTRATO",
+            "description": "Contrato"
+        },
+        {
+            "column": "FINANCEIRO.RELTRAVAMENTOCAMBIO.REPORT.NRCONTRATOORIGEM",
+            "description": "Contrato Origem"
+        },
+        {
+            "column": "FINANCEIRO.RELTRAVAMENTOCAMBIO.REPORT.QTD_AFIXAR",
+            "description": "Quantidade Fixar"
+        },
+        {
+            "column": "FINANCEIRO.RELTRAVAMENTOCAMBIO.REPORT.QTD_FIXADA",
+            "description": "Quantidade Fixada"
+        },
+        {
+            "column": "FINANCEIRO.RELTRAVAMENTOCAMBIO.REPORT.QTD_TRAVADA",
+            "description": "Quantidade Travada"
+        },
+        {
+            "column": "FINANCEIRO.RELTRAVAMENTOCAMBIO.REPORT.CD_MOEDACAMBIO",
+            "description": "Moeda Câmbio"
+        },
+        {
+            "column": "FINANCEIRO.RELTRAVAMENTOCAMBIO.REPORT.VL_TAXACAMBIO",
+            "description": "Valor Taxa Câmbio"
+        },
+        {
+            "column": "FINANCEIRO.RELTRAVAMENTOCAMBIO.REPORT.TP_TRAVAMENTO",
+            "description": "Tipo de Travamento"
+        },
+        {
+            "column": "FINANCEIRO.RELTRAVAMENTOCAMBIO.REPORT.VL_SALDO_AMORTIZAR",
+            "description": "Saldo Amortizar"
+        },
+        {
+            "column": "FINANCEIRO.RELTRAVAMENTOCAMBIO.REPORT.VL_CAMBIO_A_TRAVAR",
+            "description": "Câmbio a Travar"
+        },
+        {
+            "column": "FINANCEIRO.RELTRAVAMENTOCAMBIO.REPORT.VL_CAMBIOTRAVADO",
+            "description": "Valor Câmbio Travado"
+        },
+        {
+            "column": "FINANCEIRO.RELTRAVAMENTOCAMBIO.REPORT.VL_FIXADO",
+            "description": "Valor Fixado"
+        },
+        {
+            "column": "FINANCEIRO.RELTRAVAMENTOCAMBIO.REPORT.DT_TRAVAMENTO",
+            "description": "Data Travamento"
+        },
+        {
+            "column": "FINANCEIRO.RELTRAVAMENTOCAMBIO.REPORT.DT_CAD",
+            "description": "Data Cadastro"
+        },
+        {
+            "column": "FINANCEIRO.RELTRAVAMENTOCAMBIO.REPORT.DT_ABERTURA",
+            "description": "Data Abertura"
+        },
+        {
+            "column": "FINANCEIRO.RELTRAVAMENTOCAMBIO.REPORT.DT_TERMINOCONTRATO",
+            "description": "Data Término Contrato"
+        },
+        {
+            "column": "FINANCEIRO.RELTRAVAMENTOCAMBIO.REPORT.ST_REGISTRO",
+            "description": "Registro"
+        },
+        {
+            "column": "FINANCEIRO.RELTRAVAMENTOCAMBIO.REPORT.ST_NEGOCIACAOCONFIRMADA",
+            "description": "Negociação Confirmada?"
+        },
+        {
+            "column": "FINANCEIRO.RELTRAVAMENTOCAMBIO.REPORT.DT_CONFIRMACAO",
+            "description": "Data Confirmação"
+        },
+        {
+            "column": "FINANCEIRO.RELTRAVAMENTOCAMBIO.REPORT.LOGINENVIO",
+            "description": "Usuário"
+        },
+        {
+            "column": "GLOBAL.LABEL.ATIVO",
+            "description": "Ativo"
+        },
+        {
+            "column": "GLOBAL.LABEL.CANCELADO",
+            "description": "Cancelado"
+        },
+        {
+            "column": "GLOBAL.LABEL.SIM",
+            "description": "Sim"
+        },
+        {
+            "column": "GLOBAL.LABEL.NAO",
+            "description": "Não"
+        }
+    ]
+}

@@ -1,0 +1,147 @@
+{
+    "NM_Report": "Adiantamento Movimentos",
+    "ColumnsReport": [
+        {
+            "column": "Id_Adto",
+            "description": "Código"
+        },
+        {
+            "column": "CD_Externo",
+            "description": "Código Externo"
+        },
+        {
+            "column": "Nr_Contrato",
+            "description": "Número Contrato"
+        },
+        {
+            "column": "ST_Adto",
+            "description": "Status"
+        },
+        {
+            "column": "Tp_Movimento",
+            "description": "Tipo Movimento"
+        },
+        {
+            "column": "DT_Lancto",
+            "description": "Data de Lançamento"
+        },
+        {
+            "column": "Empresa",
+            "description": "Nome da Empresa"
+        },
+        {
+            "column": "Clifor",
+            "description": "Nome do Cliente/Fornecedor"
+        },
+        {
+            "column": "CPF_CNPJ",
+            "description": "CPF/CNPJ",
+            "format": {
+                "type": "Text"
+            }
+        },
+        {
+            "column": "NegociadorCompradorContrato",
+            "description": "Comprador Contrato"
+        },
+        {
+            "column": "CD_Moeda",
+            "description": "Moeda"
+        },
+        {
+            "column": "DS_Adto",
+            "description": "Descrição"
+        },
+        {
+            "column": "DS_TPLimite",
+            "description": "Tipo Adiantamento"
+        },
+        {
+            "column": "Nr_Pedido",
+            "description": "Número do Pedido"
+        },
+        {
+            "column": "Banco",
+            "description": "Banco"
+        },
+        {
+            "column": "Nr_Conta",
+            "description": "Nr Conta",
+            "format": {
+                "type": "Text"
+            }
+        },
+        {
+            "column": "Nr_Agencia",
+            "description": "Nr Agencia"
+        },
+        {
+            "column": "Vl_Adto",
+            "description": "Vl. Adto"
+        },
+        {
+            "column": "Vl_Pago",
+            "description": "Vl. Pago"
+        },
+        {
+            "column": "Vl_Recebido",
+            "description": "Vl. Recebido"
+        },
+        {
+            "column": "Vl_Juro_pago",
+            "description": "Vl. Juros Pago"
+        },
+        {
+            "column": "Vl_Juro_Recebido",
+            "description": "Vl. Juros Recebido"
+        },
+        {
+            "column": "PC_TaxaJuro",
+            "description": "% Juros"
+        },
+        {
+            "column": "Vl_Desconto_Concedido",
+            "description": "Vl. Desc. Concedido"
+        },
+        {
+            "column": "Vl_Desconto_Recebido",
+            "description": "Vl. Desc. Recebido"
+        },
+        {
+            "column": "VL_TaxaCotacao",
+            "description": "Vl. Taxa Cotação"
+        },
+        {
+            "column": "Vl_AtualAdto",
+            "description": "Vl. Atual"
+        },
+        {
+            "column": "DT_Alt",
+            "description": "Dt. Alt"
+        },
+        {
+            "column": "CliforCompradorContrato",
+            "description": "Clifor Contrato"
+        },
+        {
+            "column": "Nr_LoteIntegrado",
+            "description": "Lote Integrado"
+        }
+    ],
+    "Id_Adto": 0,
+    "Translate": [
+        {
+            "Field": "Tp_Movimento",
+            "TranslatedCondition": [
+                {
+                    "condition": "C",
+                    "Translated": "Concedido"
+                },
+                {
+                    "condition": "R",
+                    "Translated": "Recebido"
+                }
+            ]
+        }
+    ]
+}

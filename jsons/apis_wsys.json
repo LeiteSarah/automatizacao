@@ -1,0 +1,11 @@
+{
+    "rel_adiantanto": "https://wsys.chsinc.com/api/financeiro/LancamentoAdiantamento/report",
+    "rel_aprovacao": "https://wsys.chsinc.com/api/financeiro/aprovacaoprocessafinanccontrato/getReport",
+    "rel_listagem_contratos": "https://wsys.chsinc.com/api/graos/relatoriolistagemdecontratos/export",
+    "rel_notas_fiscais": "https://wsys.chsinc.com/api/faturamento/notafiscal/getReport",
+    "rel_penhor_cessao": "https://wsys.chsinc.com/api/graos/penhorcontrato/getReport",
+    "rel_travamento_cambio": "https://wsys.chsinc.com/api/financeiro/reltravamentocambio/report",
+    "rel_cif_transbordo": "https://wsys.chsinc.com/api/graos/relciftransbordotrocaantecipada/report",
+    "rel_compl_devolucao{safra}": "https://wsys.chsinc.com/api/faturamento/complementodevolucao/getReport",
+    "rel_desembarque_conf_{safra}": "https://wsys.chsinc.com/api/logistica/estoquetransito/gerarPlanilhaExportNotasDesembarque"
+}

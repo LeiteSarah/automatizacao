@@ -1,0 +1,218 @@
+{
+    "NM_Report": "Aprovação e Processamento Financeiro de Contratos",
+    "ColumnsReport": [
+        {
+            "column": "Nr_Contrato",
+            "description": "Contrato"
+        },
+        {
+            "column": "Id_Fixacao",
+            "description": "Fixação"
+        },
+        {
+            "column": "ID_ProgFinanc",
+            "description": "Lote"
+        },
+        {
+            "column": "ID_Travamento",
+            "description": "Trav. Cambial"
+        },
+        {
+            "column": "VL_TaxaCotacaoProgram",
+            "description": "Taxa de Câmbio"
+        },
+        {
+            "column": "CD_Empresa",
+            "description": "Empresa"
+        },
+        {
+            "column": "CD_Clifor",
+            "description": "Cliente/Fornecedor"
+        },
+        {
+            "column": "NM_Clifor",
+            "description": "Nome do Cliente/Fornecedor"
+        },
+        {
+            "column": "CD_Produto",
+            "description": "Produto"
+        },
+        {
+            "column": "DS_Moeda_Singular",
+            "description": "Moeda"
+        },
+        {
+            "column": "Login_Criacao",
+            "description": "Criação"
+        },
+        {
+            "column": "Login_Aprovacao",
+            "description": "Aprovação"
+        },
+        {
+            "column": "Login_Liquidacao",
+            "description": "Liquidação"
+        },
+        {
+            "column": "Login_Processamento",
+            "description": "Processamento"
+        },
+        {
+            "column": "DT_Programacao",
+            "description": "Data",
+            "format": {
+                "type": "DateTimeHour"
+            }
+        },
+        {
+            "column": "DT_Pgto",
+            "description": "Pagamento",
+            "format": {
+                "type": "DateTime"
+            }
+        },
+        {
+            "column": "DT_Aprovacao",
+            "description": "Aprovação",
+            "format": {
+                "type": "DateTimeHour"
+            }
+        },
+        {
+            "column": "DT_Processamento",
+            "description": "Processamento",
+            "format": {
+                "type": "DateTimeHour"
+            }
+        },
+        {
+            "column": "DT_Liquidacao",
+            "description": "Liquidação",
+            "format": {
+                "type": "DateTimeHour"
+            }
+        },
+        {
+            "column": "QTD_Programado",
+            "description": "Quantidade Programada"
+        },
+        {
+            "column": "QTD_CreditoGMO",
+            "description": "Quantidade Crédito GMO"
+        },
+        {
+            "column": "VL_Royalties",
+            "description": "Valor Royalties"
+        },
+        {
+            "column": "VL_RetencoesMoedaProgramacao",
+            "description": "Valor Retenções"
+        },
+        {
+            "column": "VL_TravAmortiz_USD",
+            "description": "Valor Travamento USD"
+        },
+        {
+            "column": "VL_AdtoAmortizar",
+            "description": "Valor Adiantamento"
+        },
+        {
+            "column": "VL_CessaoCredito",
+            "description": "Valor Cessão de Crédito"
+        },
+        {
+            "column": "VL_FinanceiroAvulso",
+            "description": "Valor Financeiro Avulso"
+        },
+        {
+            "column": "VL_TotalProgramado",
+            "description": "Valor Total Programado"
+        },
+        {
+            "column": "VL_LiquidoFinal",
+            "description": "Valor Líquido Final"
+        },
+        {
+            "column": "VL_AComplementar",
+            "description": "Valor a complementar"
+        },
+        {
+            "column": "VL_Saldo",
+            "description": "Saldo"
+        },
+        {
+            "column": "ST_AutorizReport",
+            "description": "Situação"
+        },
+        {
+            "column": "ST_Aprovacao",
+            "description": "Aprovação"
+        },
+        {
+            "column": "NR_ContaCorr",
+            "description": "Dados Bancários"
+        },
+        {
+            "column": "DS_Observacao",
+            "description": "Observações"
+        }
+    ],
+    "CD_Produto": "",
+    "CD_Empresa": "",
+    "Translate": [
+        {
+            "Field": "ST_Aprovacao",
+            "TranslatedCondition": [
+                {
+                    "Condition": "S",
+                    "Translated": "Aprovado"
+                },
+                {
+                    "Condition": "R",
+                    "Translated": "Reprovado"
+                },
+                {
+                    "Condition": "A",
+                    "Translated": "Aguardando Aprovação"
+                },
+                {
+                    "Condition": "N",
+                    "Translated": "Aguardando Aprovação"
+                }
+            ]
+        },
+        {
+            "Field": "ST_AutorizReport",
+            "TranslatedCondition": [
+                {
+                    "Condition": "S",
+                    "Translated": "Aprovado"
+                },
+                {
+                    "Condition": "A",
+                    "Translated": "Aguardando Processamento"
+                },
+                {
+                    "Condition": "N",
+                    "Translated": "Aguardando Aprovação"
+                },
+                {
+                    "Condition": "R",
+                    "Translated": "Reprovado"
+                },
+                {
+                    "Condition": "P",
+                    "Translated": "Processado"
+                },
+                {
+                    "Condition": "X",
+                    "Translated": "Aguardando Complemento"
+                },
+                {
+                    "Condition": "L",
+                    "Translated": "Liquidado"
+                }
+            ]
+        }
+    ]
+}

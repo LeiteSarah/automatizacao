@@ -1,0 +1,106 @@
+{
+    "CD_Empresa": "",
+    "AnoSafra": "2324",
+    "CD_Produto": "",
+    "CD_Cidade": "",
+    "PlacaRef": "",
+    "Nr_Serie": "",
+    "DT_IniTransito": null,
+    "DT_FinTransito": null,
+    "TP_Modal": "",
+    "sortOrder": "desc",
+    "sortField": "ID_Local_ED",
+    "pageNumber": 1,
+    "pageSize": 20,
+    "ST_DisponivelProcessamento": "",
+    "ColumnsReport": [
+        {
+            "column": "ID_LanET",
+            "description": "Lancto Trânsito"
+        },
+        {
+            "column": "CD_Empresa",
+            "description": "Empresa"
+        },
+        {
+            "column": "CD_Produto",
+            "description": "Produto"
+        },
+        {
+            "column": "DS_Produto",
+            "description": "Descrição"
+        },
+        {
+            "column": "AnoSafra",
+            "description": "Safra"
+        },
+        {
+            "column": "PlacaRef",
+            "description": "Placa"
+        },
+        {
+            "column": "ID_Local_ED",
+            "description": "Local E/D"
+        },
+        {
+            "column": "NM_Local_ED",
+            "description": "Nome Local E/D"
+        },
+        {
+            "column": "TipoLocal",
+            "description": "Tipo Local"
+        },
+        {
+            "column": "Nr_LanctoFiscal",
+            "description": "Lancto Fiscal"
+        },
+        {
+            "column": "Nr_NotaFiscal",
+            "description": "Nota Fiscal"
+        },
+        {
+            "column": "Nr_Serie",
+            "description": "Série"
+        },
+        {
+            "column": "DT_Emissao",
+            "description": "Data Emissão"
+        },
+        {
+            "column": "DT_SaiEnt",
+            "description": "Data Saída/Entrada"
+        },
+        {
+            "column": "TP_Modal",
+            "description": "Tipo Modal"
+        },
+        {
+            "column": "QTD_Transito",
+            "description": "Quantidade Transito"
+        },
+        {
+            "column": "QT_DiasTransito",
+            "description": "Dias Trânsito"
+        },
+        {
+            "column": "ID_Local_ED_Descarregado",
+            "description": "Local E/D Descarga"
+        },
+        {
+            "column": "NM_Local_ED_Descarregado",
+            "description": "Local Descarga"
+        },
+        {
+            "column": "DT_Desembarque",
+            "description": "Data Desembarque"
+        },
+        {
+            "column": "QTD_Chegada",
+            "description": "Quantidade Chegada"
+        },
+        {
+            "column": "QTD_DescontoClassif",
+            "description": "Desconto de Classificação"
+        }
+    ]
+}

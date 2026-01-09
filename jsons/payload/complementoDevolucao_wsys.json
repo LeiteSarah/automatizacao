@@ -1,0 +1,211 @@
+{
+    "NM_Report": "Complemento e Devolução NF",
+    "ColumnsReport": [
+        {
+            "column": "Nr_Contrato",
+            "description": "Contrato"
+        },
+        {
+            "column": "Nr_Pedido",
+            "description": "Pedido"
+        },
+        {
+            "column": "ID_PedidoItem",
+            "description": "Item"
+        },
+        {
+            "column": "NR_ContratoOrigem",
+            "description": "Contrato Origem"
+        },
+        {
+            "column": "NM_TpPesagem",
+            "description": "Tipo de Pesagem"
+        },
+        {
+            "column": "DS_Safra",
+            "description": "Safra"
+        },
+        {
+            "column": "NM_Empresa",
+            "description": "Empresa"
+        },
+        {
+            "column": "NM_Clifor",
+            "description": "Cliente/Fornecedor"
+        },
+        {
+            "column": "DS_Endereco",
+            "description": "Endereço"
+        },
+        {
+            "column": "InscricaoEstadual",
+            "description": "IE"
+        },
+        {
+            "column": "DS_Produto",
+            "description": "Produto"
+        },
+        {
+            "column": "NM_Local_ED",
+            "description": "Local E/D"
+        },
+        {
+            "column": "FatorS60",
+            "description": "Fator SC60"
+        },
+        {
+            "column": "TIPO",
+            "description": "Divergência"
+        },
+        {
+            "column": "QTD_Fiscal",
+            "description": "Fiscal",
+            "format": {
+                "type": "Number",
+                "precision": 0
+            }
+        },
+        {
+            "column": "QTD_Aplicado",
+            "description": "Aplicado",
+            "format": {
+                "type": "Number",
+                "precision": 0
+            }
+        },
+        {
+            "column": "QTD_Ctr",
+            "description": "Contrato",
+            "format": {
+                "type": "Number",
+                "precision": 0
+            }
+        },
+        {
+            "column": "QTD_Fixada",
+            "description": "Fixo",
+            "format": {
+                "type": "Number",
+                "precision": 0
+            }
+        },
+        {
+            "column": "QTD_Entregue",
+            "description": "Entregue",
+            "format": {
+                "type": "Number",
+                "precision": 0
+            }
+        },
+        {
+            "column": "QTD_Liquidada",
+            "description": "Liquidada",
+            "format": {
+                "type": "Number",
+                "precision": 0
+            }
+        },
+        {
+            "column": "QTD_Open",
+            "description": "Open",
+            "format": {
+                "type": "Number",
+                "precision": 0
+            }
+        },
+        {
+            "column": "Vl_Total_ProdutosNota",
+            "description": "Valor Total Nota",
+            "format": {
+                "type": "Number",
+                "precision": 2
+            }
+        },
+        {
+            "column": "Vl_Total_Financeiro",
+            "description": "Valor Total Financeiro",
+            "format": {
+                "type": "Number",
+                "precision": 2
+            }
+        },
+        {
+            "column": "Vl_Total_Imposto_Retido",
+            "description": "Valor Total Imposto Retido",
+            "format": {
+                "type": "Number",
+                "precision": 2
+            }
+        },
+        {
+            "column": "Vl_UnitFixMedio",
+            "description": "Valor Unitário Fixo Médio",
+            "format": {
+                "type": "Number",
+                "precision": 2
+            }
+        },
+        {
+            "column": "QTD_Complemento",
+            "description": "Complemento",
+            "format": {
+                "type": "Number",
+                "precision": 0
+            }
+        },
+        {
+            "column": "QTD_Devolucao",
+            "description": "Devolução",
+            "format": {
+                "type": "Number",
+                "precision": 0
+            }
+        },
+        {
+            "column": "VL_ComplementoQTD",
+            "description": "Valor Complemento",
+            "format": {
+                "type": "Number",
+                "precision": 2
+            }
+        },
+        {
+            "column": "VL_DevolucaoQTD",
+            "description": "Valor Devolução",
+            "format": {
+                "type": "Number",
+                "precision": 2
+            }
+        },
+        {
+            "column": "VL_Complemento",
+            "description": "Complemento",
+            "format": {
+                "type": "Number",
+                "precision": 2
+            }
+        },
+        {
+            "column": "VL_Devolucao",
+            "description": "Devolução",
+            "format": {
+                "type": "Number",
+                "precision": 2
+            }
+        }
+    ],
+    "Nr_Contrato": "",
+    "Nr_ContratoOrigem": "",
+    "CD_Empresa": "",
+    "AnoSafra": "2425",
+    "CD_Produto": "",
+    "ID_Local_ED": 0,
+    "Nr_LanctoFiscal": 0,
+    "ID_Ticket": 0,
+    "ID_Aplicacao": 0,
+    "CD_Clifor": "",
+    "CD_Endereco": "",
+    "TIPO": "SEM DIVERGENCIA,COMPLEMENTO QTD,COMPLEMENTO VALOR,DEVOLUCAO QTD,DEVOLUÇÃO VALOR",
+    "sortOrder": "desc",
+    "sortField": "Nr_Contrato"
+}

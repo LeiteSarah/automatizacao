@@ -1,0 +1,132 @@
+{
+    "CD_Empresa": "",
+    "PlacaCarreta": "",
+    "CD_Produto": "",
+    "CD_Contratante": "",
+    "CD_Fornecedor": "",
+    "DT_Ini_Mov": "2025-01-01",
+    "DT_Fin_Mov": "2025-01-01",
+    "Output": "xlsx",
+    "ColumnsReport": [
+        {
+            "column": "GRAOS.RELCIFTRANSBORDOTROCAANTECIPADA.TITLE.CARD",
+            "description": "CIF - Troca Antecipada"
+        },
+        {
+            "column": "GRAOS.RELCIFTRANSBORDOTROCAANTECIPADA.LABEL.DADOS_GERAIS",
+            "description": "Dados Gerais"
+        },
+        {
+            "column": "GRAOS.RELCIFTRANSBORDOTROCAANTECIPADA.LABEL.NR_CONTRATO",
+            "description": "Contrato"
+        },
+        {
+            "column": "GRAOS.RELCIFTRANSBORDOTROCAANTECIPADA.REPORT.PEDIDO",
+            "description": "Pedido"
+        },
+        {
+            "column": "GRAOS.RELCIFTRANSBORDOTROCAANTECIPADA.REPORT.PLACA",
+            "description": "Placa"
+        },
+        {
+            "column": "GRAOS.RELCIFTRANSBORDOTROCAANTECIPADA.REPORT.EMPRESA",
+            "description": "Empresa"
+        },
+        {
+            "column": "GRAOS.RELCIFTRANSBORDOTROCAANTECIPADA.REPORT.CONTRATANTE",
+            "description": "Contratante"
+        },
+        {
+            "column": "GRAOS.RELCIFTRANSBORDOTROCAANTECIPADA.REPORT.FORNECEDOR",
+            "description": "Fornecedor"
+        },
+        {
+            "column": "GRAOS.RELCIFTRANSBORDOTROCAANTECIPADA.REPORT.END_FORNECEDOR",
+            "description": "End. Fornecedor"
+        },
+        {
+            "column": "GRAOS.RELCIFTRANSBORDOTROCAANTECIPADA.REPORT.TICKET",
+            "description": "Ticket"
+        },
+        {
+            "column": "GRAOS.RELCIFTRANSBORDOTROCAANTECIPADA.REPORT.PRODUTO",
+            "description": "Produto"
+        },
+        {
+            "column": "GRAOS.RELCIFTRANSBORDOTROCAANTECIPADA.REPORT.LANCTO_FISCAL",
+            "description": "Nr. Lancto Fiscal"
+        },
+        {
+            "column": "GRAOS.RELCIFTRANSBORDOTROCAANTECIPADA.REPORT.NOTA_FISCAL",
+            "description": "Nr. Nota Fiscal"
+        },
+        {
+            "column": "GRAOS.RELCIFTRANSBORDOTROCAANTECIPADA.REPORT.NR_ITEM",
+            "description": "Nr. Item"
+        },
+        {
+            "column": "GRAOS.RELCIFTRANSBORDOTROCAANTECIPADA.REPORT.SERIE",
+            "description": "Série"
+        },
+        {
+            "column": "GRAOS.RELCIFTRANSBORDOTROCAANTECIPADA.REPORT.DT_EMISSAO",
+            "description": "Data Emissão"
+        },
+        {
+            "column": "GRAOS.RELCIFTRANSBORDOTROCAANTECIPADA.REPORT.DT_SAI_ENT",
+            "description": "Data Sai/Ent"
+        },
+        {
+            "column": "GRAOS.RELCIFTRANSBORDOTROCAANTECIPADA.REPORT.VL_UNIT",
+            "description": "Vl. Unit"
+        },
+        {
+            "column": "GRAOS.RELCIFTRANSBORDOTROCAANTECIPADA.REPORT.VL_SUBTOTAL",
+            "description": "Vl. Sub Total"
+        },
+        {
+            "column": "GRAOS.RELCIFTRANSBORDOTROCAANTECIPADA.REPORT.QTD_FISICO",
+            "description": "Qtd. Físico"
+        },
+        {
+            "column": "GRAOS.RELCIFTRANSBORDOTROCAANTECIPADA.REPORT.QTD_FISCAL",
+            "description": "Qtd. Fiscal"
+        },
+        {
+            "column": "GRAOS.RELCIFTRANSBORDOTROCAANTECIPADA.REPORT.QTD_DIF",
+            "description": "Qtd. Dif."
+        },
+        {
+            "column": "GRAOS.RELCIFTRANSBORDOTROCAANTECIPADA.REPORT.QTD_DESC_TRANSBORDO",
+            "description": "Qtd. Descarga Transbordo"
+        },
+        {
+            "column": "GRAOS.RELCIFTRANSBORDOTROCAANTECIPADA.REPORT.QTD_AJUSTE",
+            "description": "Qtd. Ajuste"
+        },
+        {
+            "column": "GRAOS.RELCIFTRANSBORDOTROCAANTECIPADA.REPORT.LOCAL_ED",
+            "description": "Local E/D"
+        },
+        {
+            "column": "GRAOS.RELCIFTRANSBORDOTROCAANTECIPADA.REPORT.DT_DESCARGA",
+            "description": "Dt. Descarga"
+        },
+        {
+            "column": "GRAOS.RELCIFTRANSBORDOTROCAANTECIPADA.TITLE.NOTA_FISCAL",
+            "description": "Nota Fiscal"
+        },
+        {
+            "column": "GRAOS.RELCIFTRANSBORDOTROCAANTECIPADA.REPORT.DIASTRANSITO",
+            "description": "Dias Transito"
+        },
+        {
+            "column": "GRAOS.RELCIFTRANSBORDOTROCAANTECIPADA.REPORT.PS_DESCONTOCLASSIF",
+            "description": "Desconto Classificação"
+        },
+        {
+            "column": "GRAOS.RELCIFTRANSBORDOTROCAANTECIPADA.REPORT.QUANTIDADELIQUIDA",
+            "description": "Quantidade Líquida"
+        }
+    ]
+}
