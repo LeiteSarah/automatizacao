@@ -26,8 +26,6 @@ urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 DATA_ATUAL = str(datetime.datetime.now().date())
 PASTA_DESTINO_EXTRACAO = Path(os.getenv("PASTA_DESTINO_EXTRACAO"))
 
-x = y
-
 def obter_token():
     url = "https://wsys.chsinc.com/api/login"
 
