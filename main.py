@@ -1503,7 +1503,7 @@ def main():
 
     dict_safras = {
             "compl_dev": ["2223", "2323", "2324", "2424", "2425", "2525", "2526"],
-            "desembarque": ["2223", "2324", "2425"]
+            "desembarque": ["2223", "2324", "2425", "2526"]
         }
 
     for rel in dict_safras.keys():
