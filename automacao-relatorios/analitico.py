@@ -16,12 +16,15 @@ from functools import wraps
 from datetime import datetime
 import colorama
 from colorama import Fore, Style, Back
+from dotenv import load_dotenv
+
+load_dotenv()
 
 warnings.filterwarnings("ignore", category=UserWarning, module="openpyxl")
 colorama.init(autoreset=True)
 
-PASTA_ORIGEM = Path(r"C:\Users\IAlves\Downloads\Relatorios")
-PASTA_DESTINO = Path(r"C:\Users\IAlves\CHS Inc\Relatórios para Atualização - Documentos\General\Relatórios Wsys 2.0\Base Analitico")
+PASTA_ORIGEM = Path(os.getenv("PASTA_DESTINO_DOWNLOAD"))
+PASTA_DESTINO = Path(os.getenv("PASTA_RELATORIOS_GERAL") / "Base Analitico")
 PREFIXO = "RelatorioPainelAnaliticoEstoqueFisicoFiscal"
 EXTENSAO = ".xlsx"
 N_LINHAS_VALIDADAS = 3

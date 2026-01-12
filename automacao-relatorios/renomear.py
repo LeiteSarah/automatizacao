@@ -10,10 +10,13 @@ import logging
 from logging.handlers import RotatingFileHandler
 import polars as pl
 from compilar import main as comp_main
-
+from dotenv import load_dotenv
 # -------------------------
 # Configurações padrão
 # -------------------------
+
+load_dotenv()
+
 ROOT = Path.cwd()
 CONFIG_FILE = Path(r"jsons\Cadastro de Prefixos.json")
 LOG_DIR = ROOT / "logs"
@@ -23,11 +26,10 @@ LOG_FILE = LOG_DIR / "processamento.log"
 
 
 # Ajuste os caminhos abaixo conforme seu ambiente
-PASTA_ORIGEM = Path(r"C:\Users\IAlves\Downloads\Relatorios")
-PASTA_DESTINO = Path(r"C:\Users\IAlves\CHS Inc\Relatórios para Atualização - Documentos\General\Relatórios Wsys 2.0")
-BASE_CIF = Path(r"C:\Users\IAlves\CHS Inc\Relatórios para Atualização - Documentos\General\Relatórios Wsys 2.0\Base CIF - Troca Antecipada")
-BASE_DESEMBARQUE = Path(r"C:\Users\IAlves\CHS Inc\Relatórios para Atualização - Documentos\General\Relatórios Wsys 2.0\Base Desembarque & Conferencia\Desembarque em trânsito")
-# PASTA_ONELAKE = Path(USER_DIR / "OneLake - Microsoft\Back Office - Brazil\LH_REPORT_SYSTEM.Lakehouse\Files")
+PASTA_ORIGEM = Path(os.getenv("PASTA_DESTINO_DOWNLOAD"))
+PASTA_DESTINO = Path(os.getenv("PASTA_RELATORIOS_GERAL"))
+BASE_CIF = Path(PASTA_DESTINO / "Base CIF - Troca Antecipada")
+BASE_DESEMBARQUE = Path(PASTA_DESTINO / "Base Desembarque & Conferencia\Desembarque em trânsito")
 
 EXTENSAO = ".xlsx"
 DEFAULT_MIN_ROWS = 10

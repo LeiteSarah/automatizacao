@@ -11,6 +11,9 @@ import colorama
 from colorama import Fore, Style, Back
 import time
 import warnings
+from dotenv import load_dotenv
+
+load_dotenv()
 
 # Suprimir warnings desnecessários
 warnings.filterwarnings("ignore", category=UserWarning, module="openpyxl")
@@ -18,8 +21,8 @@ colorama.init(autoreset=True)
 
 
 # ========== CONFIGURAÇÃO ==========
-PASTA_ORIGEM = Path(r"C:\Users\IAlves\Downloads\Relatorios")
-PASTA_DESTINO = Path(r"C:\Users\IAlves\CHS Inc\Relatórios para Atualização - Documentos\General\Relatórios Wsys 2.0")
+PASTA_ORIGEM = Path(os.getenv("PASTA_DESTINO_DOWNLOAD"))
+PASTA_DESTINO = Path(os.getenv("PASTA_RELATORIOS_GERAL"))
 MAPEAMENTO_NOMES = {
     "rel_compl_devolucao": "Complemento_Devolucao - 2.xlsx"
 }

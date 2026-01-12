@@ -53,24 +53,24 @@ logger.addHandler(console_handler)
 logger.addHandler(file_handler)
 
 prefix = "RelPrecificacaoDeContratos"
-PASTA_RELATORIOS = Path(r"C:\Users\IAlves\Downloads\Relatorios")
+PASTA_RELATORIOS = Path(os.getenv("PASTA_DESTINO_DOWNLOAD"))
 
 
 
 # Configuração de constantes
-PASTA_ENTRADA = Path(r"automacao-relatorios\precificacao_base")
-PASTA_SAIDA = Path(r"C:\Users\IAlves\CHS Inc\Relatórios para Atualização - Documentos\General\Relatórios Wsys 2.0\Base Precificacao")
+PASTA_ENTRADA = Path(os.getenv("PASTA_ENTRADA_PRECI"))
+PASTA_SAIDA = Path(os.getenv("PASTA_SAIDA_PRECI"))
 NOME_ARQUIVO_SAIDA = "RelPrecificacao22.xlsx"
+ARQUIVO_CONFERENCIA = Path(os.getenv("ARQUIVO_CONFERENCIA_PRECI"))
 
 count = 1
 for file in PASTA_RELATORIOS.glob(f"{prefix}*.xlsx"):
     file = file.rename(f'{PASTA_RELATORIOS}\\Precificacao{count}.xlsx')
     count += 1
     shutil.copy2(file, PASTA_ENTRADA)
-    # shutil.copy2(file, PASTA_SAIDA)
 
 # Conferência de coenrência do relatório atual
-df_conferencia = pd.read_excel("C:\\Users\\IAlves\\CHS Inc\\Relatórios para Atualização - Documentos\\General\\Relatórios Wsys 2.0\\Base Precificacao\\RelPrecificacao22.xlsx", engine="openpyxl")
+df_conferencia = pd.read_excel(ARQUIVO_CONFERENCIA, engine="openpyxl")
 contagem_linhas_ontem = len(df_conferencia)
 
 def compilar_relatorios(pasta_entrada, arquivo_saida):
