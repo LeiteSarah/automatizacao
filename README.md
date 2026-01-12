@@ -96,3 +96,25 @@ Este projeto é de uso **corporativo interno**. Todos os direitos reservados.
 
 > _Documento vivo. Atualize este README sempre que houver mudanças relevantes no projeto._
 
+## 🤝 Colaboradores
+
+<table>
+  <tr>
+    <td align="center">
+      <a href="https://linkedin.com/in/igorryan" title="link do linkedin de Igor Alves">
+        <img src="https://media.licdn.com/dms/image/v2/D4D03AQGopZX3ceB7cg/profile-displayphoto-scale_200_200/B4DZkU851wHYAY-/0/1756993135190?e=1768435200&v=beta&t=twvn58Ye5ksQ7e7VPO6Aa7gQm4aSN_lCYkI0ZsLmCd0" width="100px;" alt="Foto do Igor Alves"/><br>
+        <sub>
+          <b>Igor Alves</b>
+        </sub>
+      </a>
+    </td>
+    <td align="center">
+      <a href="https://linkedin.com/in/durvalalves/" title="link do linkedin de Durval Alves">
+        <img src="https://media.licdn.com/dms/image/v2/D4D03AQG3JXrOqRWu0A/profile-displayphoto-shrink_400_400/B4DZVnbGk8GkAg-/0/1741196914482?e=1769644800&v=beta&t=aqWvF8-M7WBmDpFhLXE0OcvDfOHqeiFf6ygoADBExF8" width="100px;" alt="Foto do Durval Alves"/><br>
+        <sub>
+          <b>Durval Alves</b>
+        </sub>
+      </a>
+    </td>
+  </tr>
+</table>  
