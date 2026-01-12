@@ -78,16 +78,16 @@ pip install -r requirements.txt
 
 ```bash
 # Executar
-python main.py
+python .\automacao-relatorios\extracao\wsys\main.py
 
 # Compila os arquivos (presentes na regra de negócio) e move aos diretórios finais
-python .\automacao-relatorios\renomear.py
+python .\automacao-relatorios\atualizacao\renomear.py
 
 # Processa o relatório de precificação
-python .\automacao-relatorios\precificacao.py
+python .\automacao-relatorios\atualizacao\precificacao.py
 
 ```
-> **⚠️ Para o processamento correto do Rel Precificação é necessário o arquivo "automacao-relatorios\precificacao_base\RelPrecificacaoBase.xlsx" para seguir com o processamento. Solicite um dos colaboradores resposáveis para prosseguir com o processamento corretamente**
+> **⚠️ Para o processamento correto do Rel Precificação é necessário o arquivo "automacao-relatorios\atualizacao\precificacao_base\RelPrecificacaoBase.xlsx" para seguir com o processamento. Solicite um dos colaboradores resposáveis para prosseguir com o processamento corretamente**
 
 ---
 
