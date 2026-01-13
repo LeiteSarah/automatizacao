@@ -9,6 +9,9 @@ from tqdm import tqdm
 import colorama
 from colorama import Fore, Style, Back
 import shutil
+from dotenv import load_dotenv
+
+load_dotenv()
 
 warnings.filterwarnings("ignore", category=UserWarning, module="openpyxl")
 warnings.filterwarnings("ignore", category=FutureWarning, module="openpyxl")
@@ -65,8 +68,9 @@ ARQUIVO_CONFERENCIA = Path(os.getenv("ARQUIVO_CONFERENCIA_PRECI"))
 
 count = 1
 for file in PASTA_RELATORIOS.glob(f"{prefix}*.xlsx"):
-    file = file.rename(f'{PASTA_RELATORIOS}\\Precificacao{count}.xlsx')
+    file = Path(file.rename(PASTA_RELATORIOS / f'Precificacao{count}.xlsx'))
     count += 1
+    logger.info(file)
     shutil.copy2(file, PASTA_ENTRADA)
 
 # Conferência de coenrência do relatório atual
