@@ -49,7 +49,7 @@ def obter_token():
     }
 
     try:
-        print("Realizando login...")
+        logger.info("Realizando login...")
 
         with httpx.Client(verify=False, timeout=30.0) as client:
             response = client.post(url, json=payload, headers=headers)
@@ -59,17 +59,17 @@ def obter_token():
             token = data.get("Token")
 
             if token:
-                print("Login bem-sucedido!")
+                logger.info("Login bem-sucedido!")
                 return token
             else:
-                print("Erro: Token não encontrado na resposta.")
+                logger.error("Erro: Token não encontrado na resposta.")
                 return None
         else:
-            print(f"Erro ao fazer login: {response.status_code} - {response.text}")
+            logger.error(f"Erro ao fazer login: {response.status_code} - {response.text}")
             return None
 
     except httpx.HTTPError as e:
-        print(f"Erro ao conectar-se à API: {e}")
+        logger.error(f"Erro ao conectar-se à API: {e}")
         return None
 
 
@@ -110,7 +110,8 @@ def usar_api(
             response = client.post(
                 url=url_api,
                 headers=headers,
-                json=payload_api
+                json=payload_api,
+                timeout=240 # 3 minutos
             )
 
         if response.status_code == 200:
@@ -119,13 +120,13 @@ def usar_api(
             with open(file_path, "wb") as file:
                 file.write(response.content)
 
-            print(f"Arquivo salvo como: {file_path}")
+            logger.info(f"Arquivo salvo como: {file_path}")
         else:
-            print(f"Erro ao baixar o arquivo: {response.status_code}")
+            logger.error(f"Erro ao baixar o arquivo: {response.status_code}")
             print(response.text)
 
     except httpx.HTTPError as e:
-        print(f"Erro ao consumir a API: {e}")
+        logger.error(f"Erro ao consumir a API: {e.args}")
 
 
 def main():
@@ -1510,7 +1511,7 @@ def main():
             if rel == "compl_dev":
 
             # Complemento e Devolução
-                print(f"Processando relatório de Complemento e devolução Safra: {safra}")
+                logger.info(f"Processando relatório de Complemento e devolução Safra: {safra}")
                 usar_api(
                     file_name=f"rel_compl_devolucao{safra}.xlsx",
                     destino=PASTA_DESTINO_EXTRACAO,
@@ -1730,7 +1731,7 @@ def main():
 
             elif rel == "desembarque":
                 # Desembarque e conferência
-                print(f"Processando relatório de Desembarque e Conferência: {safra}")
+                logger.info(f"Processando relatório de Desembarque e Conferência: {safra}")
                 usar_api(
                     file_name=f"rel_desembarque_conf_{safra}.xlsx",
                     destino=PASTA_DESTINO_EXTRACAO,
@@ -1846,6 +1847,6 @@ if __name__ == '__main__':
     try:
         main()
     except Exception as e:
-        print(f"Não foi possível realizar o download. Erro: {e}")
+        logger.error(f"Não foi possível realizar o download. Erro: {e}")
     except KeyboardInterrupt:
-        print("Processamento interrompido pelo usuário")
+        logger.error("Processamento interrompido pelo usuário")
