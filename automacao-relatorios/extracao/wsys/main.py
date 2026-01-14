@@ -111,7 +111,7 @@ def usar_api(
                 url=url_api,
                 headers=headers,
                 json=payload_api,
-                timeout=240 # 3 minutos
+                timeout=900 # 15 minutos
             )
 
         if response.status_code == 200:
