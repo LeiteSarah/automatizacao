@@ -29,7 +29,7 @@ LOG_FILE = LOG_DIR / "processamento.log"
 PASTA_ORIGEM = Path(os.getenv("PASTA_DESTINO_DOWNLOAD"))
 PASTA_DESTINO = Path(os.getenv("PASTA_RELATORIOS_GERAL"))
 BASE_CIF = Path(PASTA_DESTINO / "Base CIF - Troca Antecipada")
-BASE_DESEMBARQUE = Path(PASTA_DESTINO / "Base Desembarque & Conferencia\Desembarque em trânsito")
+BASE_DESEMBARQUE = Path(PASTA_DESTINO / "Base Desembarque & Conferencia\\Desembarque em trânsito")
 
 EXTENSAO = ".xlsx"
 DEFAULT_MIN_ROWS = 10
