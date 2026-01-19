@@ -24,7 +24,8 @@ warnings.filterwarnings("ignore", category=UserWarning, module="openpyxl")
 colorama.init(autoreset=True)
 
 PASTA_ORIGEM = Path(os.getenv("PASTA_DESTINO_DOWNLOAD"))
-PASTA_DESTINO = Path(os.getenv("PASTA_RELATORIOS_GERAL") / "Base Analitico")
+PASTA_RELAT_WSYS = Path(os.getenv("PASTA_RELATORIOS_GERAL"))
+PASTA_DESTINO = Path(PASTA_RELAT_WSYS / "Base Analitico")
 PREFIXO = "RelatorioPainelAnaliticoEstoqueFisicoFiscal"
 EXTENSAO = ".xlsx"
 N_LINHAS_VALIDADAS = 3
