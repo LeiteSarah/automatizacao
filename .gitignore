@@ -224,3 +224,6 @@ extract/
 
 # Excel
 *.xlsx
+
+# Testes
+test/

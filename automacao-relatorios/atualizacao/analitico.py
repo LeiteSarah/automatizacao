@@ -17,15 +17,20 @@ from datetime import datetime
 import colorama
 from colorama import Fore, Style, Back
 from dotenv import load_dotenv
+import polars as pl
 
 load_dotenv()
 
 warnings.filterwarnings("ignore", category=UserWarning, module="openpyxl")
+warnings.filterwarnings("ignore", category=pl.exceptions.PolarsWarning)
+
 colorama.init(autoreset=True)
 
 PASTA_ORIGEM = Path(os.getenv("PASTA_DESTINO_DOWNLOAD"))
 PASTA_RELAT_WSYS = Path(os.getenv("PASTA_RELATORIOS_GERAL"))
 PASTA_DESTINO = Path(PASTA_RELAT_WSYS / "Base Analitico")
+PASTA_DESTINO_CSV = Path(os.getenv("PASTA_RELATORIOS_GERAL_CSV"))
+
 PREFIXO = "RelatorioPainelAnaliticoEstoqueFisicoFiscal"
 EXTENSAO = ".xlsx"
 N_LINHAS_VALIDADAS = 3
@@ -240,6 +245,18 @@ def excluir_arquivos():
         print(f"{Style.RESET_ALL} Deletando arquivo {file}")
         file.unlink()
 
+def xlsx_to_csv():
+    for file in PASTA_ORIGEM.glob("Painel*.xlsx"):
+        logger.info(f"Transformando arquivo {file.name} em csv...")
+        df = pl.read_excel(file.absolute())
+        csv_path = PASTA_DESTINO_CSV / f"{file.stem}.csv"
+
+        try:
+            df.write_csv(csv_path, separator=";", include_bom=True)
+            logger.info(f"Arquivo {csv_path} gerado com sucesso!")
+        except Exception as e:
+            logger.error(f"Não foi possível realizar a conversão. Erro: {e}")
+
 def main(max_workers: Optional[int] = None):
     start_time = time.time()
     
@@ -313,6 +330,10 @@ def main(max_workers: Optional[int] = None):
     exibir_resumo(logs, tempo_total)
     
     print(f"\n📁 Arquivos disponíveis em: {Fore.YELLOW}{PASTA_DESTINO}{Style.RESET_ALL}")
+
+    logger.info(f"\nIniciando transformação dos relatórios para CSV")
+    xlsx_to_csv()
+    print(f"\n📁 Arquivos disponíveis em: {Fore.YELLOW}{PASTA_DESTINO_CSV}{Style.RESET_ALL}")
     input("\nPressione Enter para finalizar...")
 
 def menu_principal():

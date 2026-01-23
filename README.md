@@ -55,6 +55,9 @@ ARQUIVO_CONFERENCIA_PRECI=arquivo_precificacao_conferencia\RelPrecificacao22.xls
 
 # Relatórios Gerais
 PASTA_RELATORIOS_GERAL=pasta_relatorios_wsys
+
+# Relatórios CSV
+PASTA_RELATORIOS_GERAL_CSV=pasta_geral_csv
 ```
 
 > ⚠️ **Nunca versionar arquivos `.env` com dados sensíveis. Utilize o .env.example para criar o seu .env local e rodar o projeto**

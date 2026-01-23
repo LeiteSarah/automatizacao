@@ -1,133 +1,147 @@
 import os
-import httpx
+import datetime
+import logging
 from pathlib import Path
+import warnings
+
+import httpx
+import polars as pl
+from dotenv import load_dotenv
 from cryptography.hazmat.primitives import padding
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
-import datetime
-from dotenv import load_dotenv
-import logging
 
+import urllib3
+urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
+warnings.filterwarnings("ignore", category=pl.exceptions.PolarsWarning)
+
+
+# -----------------------------------------------------------------------------
+# Configurações
+# -----------------------------------------------------------------------------
+
+load_dotenv()
+
+DATA_ATUAL = datetime.date.today().isoformat()
+PASTA_DESTINO_EXTRACAO = Path(os.getenv("PASTA_DESTINO_DOWNLOAD"))
+PASTA_DESTINO_CSV = Path(os.getenv("PASTA_RELATORIOS_GERAL_CSV"))
+
+PASTA_DESTINO_EXTRACAO.mkdir(parents=True, exist_ok=True)
 
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s | %(levelname)s | %(message)s",
     datefmt="%Y-%m-%d %H:%M:%S"
 )
-
 logger = logging.getLogger(__name__)
 
+# -----------------------------------------------------------------------------
+# Segurança
+# -----------------------------------------------------------------------------
 
-load_dotenv()
-
-# Ignorar avisos desnecessários (certificado SSL)
-import urllib3
-urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
-
-DATA_ATUAL = str(datetime.datetime.now().date())
-PASTA_DESTINO_EXTRACAO = Path(os.getenv("PASTA_DESTINO_DOWNLOAD"))
-
-def obter_token():
-    url = "https://wsys.chsinc.com/api/login"
-
-    login = os.getenv("LOGIN_WSYS")
-    senha = os.getenv("SENHA_WSYS")
-
-    payload = {
-        "Login": login,
-        "Senha": encrypt_password(str(senha)),
-        "CD_Empresa": "",
-        "Token": ""
-    }
-
-    headers = {
-        "Content-Type": "application/json",
-        "User-Agent": (
-            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-            "AppleWebKit/537.36 (KHTML, like Gecko) "
-            "Chrome/131.0.0.0 Safari/537.36"
-        )
-    }
-
-    try:
-        logger.info("Realizando login...")
-
-        with httpx.Client(verify=False, timeout=30.0) as client:
-            response = client.post(url, json=payload, headers=headers)
-
-        if response.status_code == 200:
-            data = response.json()
-            token = data.get("Token")
-
-            if token:
-                logger.info("Login bem-sucedido!")
-                return token
-            else:
-                logger.error("Erro: Token não encontrado na resposta.")
-                return None
-        else:
-            logger.error(f"Erro ao fazer login: {response.status_code} - {response.text}")
-            return None
-
-    except httpx.HTTPError as e:
-        logger.error(f"Erro ao conectar-se à API: {e}")
-        return None
-
-
-def encrypt_password(password: str):
+def encrypt_password(password: str) -> str:
     key_hex = "e0ea5c368691eccca2e8c1bd2b76caf93ebb6167ff4f9354bb613ffe62733e42"
     key = bytes.fromhex(key_hex)
 
     iv = os.urandom(16)
 
     padder = padding.PKCS7(128).padder()
-    padded_data = padder.update(password.encode("utf-8")) + padder.finalize()
+    padded = padder.update(password.encode()) + padder.finalize()
 
     cipher = Cipher(algorithms.AES(key), modes.CBC(iv))
     encryptor = cipher.encryptor()
 
-    ct = encryptor.update(padded_data) + encryptor.finalize()
+    encrypted = encryptor.update(padded) + encryptor.finalize()
+    return iv.hex() + encrypted.hex()
 
-    return iv.hex() + ct.hex()
+# -----------------------------------------------------------------------------
+# Autenticação
+# -----------------------------------------------------------------------------
 
+def obter_token() -> str:
+    url = "https://wsys.chsinc.com/api/login"
+
+    payload = {
+        "Login": os.getenv("LOGIN_WSYS"),
+        "Senha": encrypt_password(os.getenv("SENHA_WSYS")),
+        "CD_Empresa": "",
+        "Token": ""
+    }
+
+    headers = {
+        "Content-Type": "application/json",
+        "User-Agent": "Mozilla/5.0"
+    }
+
+    logger.info("Realizando login no WSYS...")
+
+    with httpx.Client(verify=False, timeout=30) as client:
+        response = client.post(url, json=payload, headers=headers)
+
+    response.raise_for_status()
+
+    token = response.json().get("Token")
+    if not token:
+        raise RuntimeError("Token não retornado pela API")
+
+    logger.info("Login realizado com sucesso")
+    return token
 
 TOKEN = obter_token()
 
+# -----------------------------------------------------------------------------
+# Transformação (Polars)
+# -----------------------------------------------------------------------------
+
+def transformar_csv(file_path: Path) -> None:
+    logger.info(f"Convertendo {file_path.name} para CSV")
+
+    df = pl.read_excel(file_path)
+
+    csv_path = PASTA_DESTINO_CSV / f"{file_path.stem}.csv"
+    df.write_csv(csv_path, separator=";", include_bom=True)
+
+    logger.info(f"CSV gerado: {csv_path.name}")
+
+# -----------------------------------------------------------------------------
+# Consumo da API
+# -----------------------------------------------------------------------------
 
 def usar_api(
-    file_name=None,
-    destino=None,
-    url_api=None,
-    payload_api=None
-):
+    file_name: str,
+    url_api: str,
+    payload_api: dict,
+) -> None:
+
     headers = {
         "Authorization": f"Bearer {TOKEN}",
         "Content-Type": "application/json",
         "Connection": "keep-alive",
     }
 
-    try:
-        with httpx.Client(verify=False, timeout=60.0) as client:
-            response = client.post(
-                url=url_api,
-                headers=headers,
-                json=payload_api,
-                timeout=900 # 15 minutos
-            )
+    logger.info(f"Solicitando relatório: {file_name}")
 
-        if response.status_code == 200:
-            file_path = os.path.join(destino, file_name)
+    with httpx.Client(verify=False, timeout=900) as client:
+        response = client.post(
+            url=url_api,
+            headers=headers,
+            json=payload_api
+        )
 
-            with open(file_path, "wb") as file:
-                file.write(response.content)
+    response.raise_for_status()
 
-            logger.info(f"Arquivo salvo como: {file_path}")
-        else:
-            logger.error(f"Erro ao baixar o arquivo: {response.status_code}")
-            print(response.text)
+    file_path = PASTA_DESTINO_EXTRACAO / file_name
 
-    except httpx.HTTPError as e:
-        logger.error(f"Erro ao consumir a API: {e.args}")
+    with open(file_path, "wb") as f:
+        f.write(response.content)
 
+    logger.info(f"Arquivo salvo: {file_path}")
+
+    transformar_csv(file_path)
+
+
+# -----------------------------------------------------------------------------
+# Main
+# -----------------------------------------------------------------------------
 
 def main():
     # Adiantamento
@@ -135,7 +149,6 @@ def main():
 
     usar_api(
             file_name="rel_adiantanto.xlsx",
-            destino=PASTA_DESTINO_EXTRACAO,
             url_api="https://wsys.chsinc.com/api/financeiro/LancamentoAdiantamento/report",
             payload_api={
                 "NM_Report": "Adiantamento Movimentos",
@@ -290,7 +303,6 @@ def main():
     logger.info("Processando Relatório Aprovação")
     usar_api(
         file_name="rel_aprovacao.xlsx",
-        destino=PASTA_DESTINO_EXTRACAO,
         url_api="https://wsys.chsinc.com/api/financeiro/aprovacaoprocessafinanccontrato/getReport",
         payload_api={
     "NM_Report": "Aprovação e Processamento Financeiro de Contratos",
@@ -516,7 +528,6 @@ def main():
     logger.info("Processando Relatório Listagem de Contratos")
     usar_api(
             file_name="rel_listagem_contratos.xlsx",
-            destino=PASTA_DESTINO_EXTRACAO,
             url_api="https://wsys.chsinc.com/api/graos/relatoriolistagemdecontratos/export",
             payload_api={
     "ColumnsReport": [
@@ -908,7 +919,6 @@ def main():
     logger.info("Processando Relatório Notas Fiscais")
     usar_api(
             file_name="rel_notas_fiscais.xlsx",
-            destino=PASTA_DESTINO_EXTRACAO,
             url_api="https://wsys.chsinc.com/api/faturamento/notafiscal/getReport",
             payload_api={
         "NM_Report": "Notas Fiscais - Entrada/Saída",
@@ -1099,7 +1109,6 @@ def main():
     logger.info("Processando Relatório Penhor e Cessão")
     usar_api(
             file_name="rel_penhor_cessao.xlsx",
-            destino=PASTA_DESTINO_EXTRACAO,
             url_api="https://wsys.chsinc.com/api/graos/penhorcontrato/getReport",
             payload_api={
         "NM_Report": "Validação de Pagamento Contrato e Penhor",
@@ -1210,7 +1219,6 @@ def main():
     logger.info("Processando Relatório Travamento de Câmbio")
     usar_api(
             file_name="rel_travamento_cambio.xlsx",
-            destino=PASTA_DESTINO_EXTRACAO,
             url_api="https://wsys.chsinc.com/api/financeiro/reltravamentocambio/report",
             payload_api={
         "CD_Produto": "",
@@ -1361,146 +1369,6 @@ def main():
     }
     )
 
-    # Cif Transbordo
-    logger.info("Processando Relatório Cif Transbordo")
-    usar_api(
-            file_name="rel_cif_transbordo.xlsx",
-            destino=PASTA_DESTINO_EXTRACAO,
-            url_api="https://wsys.chsinc.com/api/graos/relciftransbordotrocaantecipada/report",
-            payload_api={
-    "CD_Empresa": "",
-    "PlacaCarreta": "",
-    "CD_Produto": "",
-    "CD_Contratante": "",
-    "CD_Fornecedor": "",
-    "DT_Ini_Mov": "2025-01-01",
-    "DT_Fin_Mov": DATA_ATUAL,
-    "Output": "xlsx",
-    "ColumnsReport": [
-        {
-            "column": "GRAOS.RELCIFTRANSBORDOTROCAANTECIPADA.TITLE.CARD",
-            "description": "CIF - Troca Antecipada"
-        },
-        {
-            "column": "GRAOS.RELCIFTRANSBORDOTROCAANTECIPADA.LABEL.DADOS_GERAIS",
-            "description": "Dados Gerais"
-        },
-        {
-            "column": "GRAOS.RELCIFTRANSBORDOTROCAANTECIPADA.LABEL.NR_CONTRATO",
-            "description": "Contrato"
-        },
-        {
-            "column": "GRAOS.RELCIFTRANSBORDOTROCAANTECIPADA.REPORT.PEDIDO",
-            "description": "Pedido"
-        },
-        {
-            "column": "GRAOS.RELCIFTRANSBORDOTROCAANTECIPADA.REPORT.PLACA",
-            "description": "Placa"
-        },
-        {
-            "column": "GRAOS.RELCIFTRANSBORDOTROCAANTECIPADA.REPORT.EMPRESA",
-            "description": "Empresa"
-        },
-        {
-            "column": "GRAOS.RELCIFTRANSBORDOTROCAANTECIPADA.REPORT.CONTRATANTE",
-            "description": "Contratante"
-        },
-        {
-            "column": "GRAOS.RELCIFTRANSBORDOTROCAANTECIPADA.REPORT.FORNECEDOR",
-            "description": "Fornecedor"
-        },
-        {
-            "column": "GRAOS.RELCIFTRANSBORDOTROCAANTECIPADA.REPORT.END_FORNECEDOR",
-            "description": "End. Fornecedor"
-        },
-        {
-            "column": "GRAOS.RELCIFTRANSBORDOTROCAANTECIPADA.REPORT.TICKET",
-            "description": "Ticket"
-        },
-        {
-            "column": "GRAOS.RELCIFTRANSBORDOTROCAANTECIPADA.REPORT.PRODUTO",
-            "description": "Produto"
-        },
-        {
-            "column": "GRAOS.RELCIFTRANSBORDOTROCAANTECIPADA.REPORT.LANCTO_FISCAL",
-            "description": "Nr. Lancto Fiscal"
-        },
-        {
-            "column": "GRAOS.RELCIFTRANSBORDOTROCAANTECIPADA.REPORT.NOTA_FISCAL",
-            "description": "Nr. Nota Fiscal"
-        },
-        {
-            "column": "GRAOS.RELCIFTRANSBORDOTROCAANTECIPADA.REPORT.NR_ITEM",
-            "description": "Nr. Item"
-        },
-        {
-            "column": "GRAOS.RELCIFTRANSBORDOTROCAANTECIPADA.REPORT.SERIE",
-            "description": "Série"
-        },
-        {
-            "column": "GRAOS.RELCIFTRANSBORDOTROCAANTECIPADA.REPORT.DT_EMISSAO",
-            "description": "Data Emissão"
-        },
-        {
-            "column": "GRAOS.RELCIFTRANSBORDOTROCAANTECIPADA.REPORT.DT_SAI_ENT",
-            "description": "Data Sai/Ent"
-        },
-        {
-            "column": "GRAOS.RELCIFTRANSBORDOTROCAANTECIPADA.REPORT.VL_UNIT",
-            "description": "Vl. Unit"
-        },
-        {
-            "column": "GRAOS.RELCIFTRANSBORDOTROCAANTECIPADA.REPORT.VL_SUBTOTAL",
-            "description": "Vl. Sub Total"
-        },
-        {
-            "column": "GRAOS.RELCIFTRANSBORDOTROCAANTECIPADA.REPORT.QTD_FISICO",
-            "description": "Qtd. Físico"
-        },
-        {
-            "column": "GRAOS.RELCIFTRANSBORDOTROCAANTECIPADA.REPORT.QTD_FISCAL",
-            "description": "Qtd. Fiscal"
-        },
-        {
-            "column": "GRAOS.RELCIFTRANSBORDOTROCAANTECIPADA.REPORT.QTD_DIF",
-            "description": "Qtd. Dif."
-        },
-        {
-            "column": "GRAOS.RELCIFTRANSBORDOTROCAANTECIPADA.REPORT.QTD_DESC_TRANSBORDO",
-            "description": "Qtd. Descarga Transbordo"
-        },
-        {
-            "column": "GRAOS.RELCIFTRANSBORDOTROCAANTECIPADA.REPORT.QTD_AJUSTE",
-            "description": "Qtd. Ajuste"
-        },
-        {
-            "column": "GRAOS.RELCIFTRANSBORDOTROCAANTECIPADA.REPORT.LOCAL_ED",
-            "description": "Local E/D"
-        },
-        {
-            "column": "GRAOS.RELCIFTRANSBORDOTROCAANTECIPADA.REPORT.DT_DESCARGA",
-            "description": "Dt. Descarga"
-        },
-        {
-            "column": "GRAOS.RELCIFTRANSBORDOTROCAANTECIPADA.TITLE.NOTA_FISCAL",
-            "description": "Nota Fiscal"
-        },
-        {
-            "column": "GRAOS.RELCIFTRANSBORDOTROCAANTECIPADA.REPORT.DIASTRANSITO",
-            "description": "Dias Transito"
-        },
-        {
-            "column": "GRAOS.RELCIFTRANSBORDOTROCAANTECIPADA.REPORT.PS_DESCONTOCLASSIF",
-            "description": "Desconto Classificação"
-        },
-        {
-            "column": "GRAOS.RELCIFTRANSBORDOTROCAANTECIPADA.REPORT.QUANTIDADELIQUIDA",
-            "description": "Quantidade Líquida"
-        }
-    ]
-    }
-    )
-
     dict_safras = {
             "compl_dev": ["2223", "2323", "2324", "2424", "2425", "2525", "2526"],
             "desembarque": ["2223", "2324", "2425", "2526"]
@@ -1514,7 +1382,6 @@ def main():
                 logger.info(f"Processando relatório de Complemento e devolução Safra: {safra}")
                 usar_api(
                     file_name=f"rel_compl_devolucao{safra}.xlsx",
-                    destino=PASTA_DESTINO_EXTRACAO,
                     url_api="https://wsys.chsinc.com/api/faturamento/complementodevolucao/getReport",
                     payload_api={
                 "NM_Report": "Complemento e Devolução NF",
@@ -1734,7 +1601,6 @@ def main():
                 logger.info(f"Processando relatório de Desembarque e Conferência: {safra}")
                 usar_api(
                     file_name=f"rel_desembarque_conf_{safra}.xlsx",
-                    destino=PASTA_DESTINO_EXTRACAO,
                     url_api="https://wsys.chsinc.com/api/logistica/estoquetransito/gerarPlanilhaExportNotasDesembarque",
                     payload_api={
         "CD_Empresa": "",
@@ -1842,7 +1708,147 @@ def main():
             }
         ]
     }
-)
+    )
+                
+        # Cif Transbordo
+    logger.info("Processando Relatório Cif Transbordo")
+    usar_api(
+            file_name="rel_cif_transbordo.xlsx",
+            url_api="https://wsys.chsinc.com/api/graos/relciftransbordotrocaantecipada/report",
+            payload_api={
+    "CD_Empresa": "",
+    "PlacaCarreta": "",
+    "CD_Produto": "",
+    "CD_Contratante": "",
+    "CD_Fornecedor": "",
+    "DT_Ini_Mov": "2025-01-01",
+    "DT_Fin_Mov": DATA_ATUAL,
+    "Output": "xlsx",
+    "ColumnsReport": [
+        {
+            "column": "GRAOS.RELCIFTRANSBORDOTROCAANTECIPADA.TITLE.CARD",
+            "description": "CIF - Troca Antecipada"
+        },
+        {
+            "column": "GRAOS.RELCIFTRANSBORDOTROCAANTECIPADA.LABEL.DADOS_GERAIS",
+            "description": "Dados Gerais"
+        },
+        {
+            "column": "GRAOS.RELCIFTRANSBORDOTROCAANTECIPADA.LABEL.NR_CONTRATO",
+            "description": "Contrato"
+        },
+        {
+            "column": "GRAOS.RELCIFTRANSBORDOTROCAANTECIPADA.REPORT.PEDIDO",
+            "description": "Pedido"
+        },
+        {
+            "column": "GRAOS.RELCIFTRANSBORDOTROCAANTECIPADA.REPORT.PLACA",
+            "description": "Placa"
+        },
+        {
+            "column": "GRAOS.RELCIFTRANSBORDOTROCAANTECIPADA.REPORT.EMPRESA",
+            "description": "Empresa"
+        },
+        {
+            "column": "GRAOS.RELCIFTRANSBORDOTROCAANTECIPADA.REPORT.CONTRATANTE",
+            "description": "Contratante"
+        },
+        {
+            "column": "GRAOS.RELCIFTRANSBORDOTROCAANTECIPADA.REPORT.FORNECEDOR",
+            "description": "Fornecedor"
+        },
+        {
+            "column": "GRAOS.RELCIFTRANSBORDOTROCAANTECIPADA.REPORT.END_FORNECEDOR",
+            "description": "End. Fornecedor"
+        },
+        {
+            "column": "GRAOS.RELCIFTRANSBORDOTROCAANTECIPADA.REPORT.TICKET",
+            "description": "Ticket"
+        },
+        {
+            "column": "GRAOS.RELCIFTRANSBORDOTROCAANTECIPADA.REPORT.PRODUTO",
+            "description": "Produto"
+        },
+        {
+            "column": "GRAOS.RELCIFTRANSBORDOTROCAANTECIPADA.REPORT.LANCTO_FISCAL",
+            "description": "Nr. Lancto Fiscal"
+        },
+        {
+            "column": "GRAOS.RELCIFTRANSBORDOTROCAANTECIPADA.REPORT.NOTA_FISCAL",
+            "description": "Nr. Nota Fiscal"
+        },
+        {
+            "column": "GRAOS.RELCIFTRANSBORDOTROCAANTECIPADA.REPORT.NR_ITEM",
+            "description": "Nr. Item"
+        },
+        {
+            "column": "GRAOS.RELCIFTRANSBORDOTROCAANTECIPADA.REPORT.SERIE",
+            "description": "Série"
+        },
+        {
+            "column": "GRAOS.RELCIFTRANSBORDOTROCAANTECIPADA.REPORT.DT_EMISSAO",
+            "description": "Data Emissão"
+        },
+        {
+            "column": "GRAOS.RELCIFTRANSBORDOTROCAANTECIPADA.REPORT.DT_SAI_ENT",
+            "description": "Data Sai/Ent"
+        },
+        {
+            "column": "GRAOS.RELCIFTRANSBORDOTROCAANTECIPADA.REPORT.VL_UNIT",
+            "description": "Vl. Unit"
+        },
+        {
+            "column": "GRAOS.RELCIFTRANSBORDOTROCAANTECIPADA.REPORT.VL_SUBTOTAL",
+            "description": "Vl. Sub Total"
+        },
+        {
+            "column": "GRAOS.RELCIFTRANSBORDOTROCAANTECIPADA.REPORT.QTD_FISICO",
+            "description": "Qtd. Físico"
+        },
+        {
+            "column": "GRAOS.RELCIFTRANSBORDOTROCAANTECIPADA.REPORT.QTD_FISCAL",
+            "description": "Qtd. Fiscal"
+        },
+        {
+            "column": "GRAOS.RELCIFTRANSBORDOTROCAANTECIPADA.REPORT.QTD_DIF",
+            "description": "Qtd. Dif."
+        },
+        {
+            "column": "GRAOS.RELCIFTRANSBORDOTROCAANTECIPADA.REPORT.QTD_DESC_TRANSBORDO",
+            "description": "Qtd. Descarga Transbordo"
+        },
+        {
+            "column": "GRAOS.RELCIFTRANSBORDOTROCAANTECIPADA.REPORT.QTD_AJUSTE",
+            "description": "Qtd. Ajuste"
+        },
+        {
+            "column": "GRAOS.RELCIFTRANSBORDOTROCAANTECIPADA.REPORT.LOCAL_ED",
+            "description": "Local E/D"
+        },
+        {
+            "column": "GRAOS.RELCIFTRANSBORDOTROCAANTECIPADA.REPORT.DT_DESCARGA",
+            "description": "Dt. Descarga"
+        },
+        {
+            "column": "GRAOS.RELCIFTRANSBORDOTROCAANTECIPADA.TITLE.NOTA_FISCAL",
+            "description": "Nota Fiscal"
+        },
+        {
+            "column": "GRAOS.RELCIFTRANSBORDOTROCAANTECIPADA.REPORT.DIASTRANSITO",
+            "description": "Dias Transito"
+        },
+        {
+            "column": "GRAOS.RELCIFTRANSBORDOTROCAANTECIPADA.REPORT.PS_DESCONTOCLASSIF",
+            "description": "Desconto Classificação"
+        },
+        {
+            "column": "GRAOS.RELCIFTRANSBORDOTROCAANTECIPADA.REPORT.QUANTIDADELIQUIDA",
+            "description": "Quantidade Líquida"
+        }
+    ]
+    }
+    )
+
 if __name__ == '__main__':
     try:
         main()

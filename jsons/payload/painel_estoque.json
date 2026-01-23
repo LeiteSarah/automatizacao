@@ -1,0 +1,249 @@
+{
+    "NM_Report": "Painel de Estoque - Físico/Fiscal",
+    "ColumnsReport": [
+        {
+            "column": "ID_MovEst",
+            "description": "Cód. Movimentação de Estoque"
+        },
+        {
+            "column": "ID_LanET",
+            "description": "Id Lan ET"
+        },
+        {
+            "column": "Nr_Pedido",
+            "description": "Pedido"
+        },
+        {
+            "column": "ID_PedidoItem",
+            "description": "Item Pedido"
+        },
+        {
+            "column": "Nr_Contrato",
+            "description": "Contrato"
+        },
+        {
+            "column": "Produto",
+            "description": "Produto"
+        },
+        {
+            "column": "Empresa",
+            "description": "Empresa"
+        },
+        {
+            "column": "LocalED",
+            "description": "Local ED"
+        },
+        {
+            "column": "CD_CFOP",
+            "description": "CFOP"
+        },
+        {
+            "column": "TP",
+            "description": "TP"
+        },
+        {
+            "column": "TP_LocalDivisao",
+            "description": "Local Divisão"
+        },
+        {
+            "column": "TP_Documento",
+            "description": "Tipo de Documento"
+        },
+        {
+            "column": "TP_Modal",
+            "description": "Tipo Modal"
+        },
+        {
+            "column": "TP_Estoque",
+            "description": "Tipo de Estoque"
+        },
+        {
+            "column": "DS_Operacao",
+            "description": "Operação"
+        },
+        {
+            "column": "Cod_FilialComercial",
+            "description": "Cód. Filial Comercial"
+        },
+        {
+            "column": "doc_FilialComercial",
+            "description": "Doc. Filial Comercial"
+        },
+        {
+            "column": "NM_FilialComercial",
+            "description": "Nome Filial Comercial"
+        },
+        {
+            "column": "Cod_AZ_Fisico",
+            "description": "Cód. AZ Físico"
+        },
+        {
+            "column": "doc_AZ_Fisico",
+            "description": "Doc. AZ Físico"
+        },
+        {
+            "column": "NM_AZ_Fisico",
+            "description": "Nome do AZ Físico"
+        },
+        {
+            "column": "NM_ReduzAZ_Fisico",
+            "description": "Nome Reduzido AZ"
+        },
+        {
+            "column": "CD_Contratante",
+            "description": "Cód. Contratante"
+        },
+        {
+            "column": "NM_Contratante",
+            "description": "Nome do Contratante"
+        },
+        {
+            "column": "doc_Contratante",
+            "description": "Doc. Contratante"
+        },
+        {
+            "column": "CD_EndContratante",
+            "description": "Cód. Endereço Contratante"
+        },
+        {
+            "column": "CD_CliFor",
+            "description": "Cliente/Fornecedor"
+        },
+        {
+            "column": "NM_CliFor",
+            "description": "Nome Cliente/Fornecedor"
+        },
+        {
+            "column": "doc_Clifor",
+            "description": "Doc. Cliente/Fornecedor"
+        },
+        {
+            "column": "CD_EndFornecedor",
+            "description": "Cód. Endereço Fornecedor"
+        },
+        {
+            "column": "PlacaVeiculo",
+            "description": "Placa"
+        },
+        {
+            "column": "TP_Movimento",
+            "description": "Tipo de Movimento"
+        },
+        {
+            "column": "DT_Movimento",
+            "description": "Data de Movimento"
+        },
+        {
+            "column": "Local",
+            "description": "Cód. Local"
+        },
+        {
+            "column": "AnoSafra",
+            "description": "Safra"
+        },
+        {
+            "column": "PS_Fisico",
+            "description": "Peso Físico"
+        },
+        {
+            "column": "DT_Lancto",
+            "description": "Data de Lançamento"
+        },
+        {
+            "column": "NR_LanctoFiscal",
+            "description": "Nr. Lancto Fiscal"
+        },
+        {
+            "column": "ID_NFItem",
+            "description": "NF Item"
+        },
+        {
+            "column": "NR_NotaFiscal",
+            "description": "Nr. Nota Fiscal"
+        },
+        {
+            "column": "NR_Serie",
+            "description": "Série  Nota Fiscal"
+        },
+        {
+            "column": "PS_Fiscal",
+            "description": "Quantidade Fiscal"
+        },
+        {
+            "column": "VL_Fiscal",
+            "description": "Valor Fiscal"
+        }
+    ],
+    "AnoSafra": "2525",
+    "CD_Empresa": null,
+    "CD_Produto": null,
+    "sortField": "AnoSafra",
+    "sortOrder": "asc",
+    "pageNumber": 1,
+    "ConnectionId": "ConnectionId",
+    "Translate": [
+        {
+            "Field": "TP_Movimento",
+            "TranslatedCondition": [
+                {
+                    "Condition": "A",
+                    "Translated": "Ambos"
+                },
+                {
+                    "Condition": "C",
+                    "Translated": "Compra"
+                },
+                {
+                    "Condition": "V",
+                    "Translated": "Venda"
+                },
+                {
+                    "Condition": "E",
+                    "Translated": "Entrada"
+                },
+                {
+                    "Condition": "S",
+                    "Translated": "Saída"
+                }
+            ]
+        },
+        {
+            "Field": "TP_LocalDivisao",
+            "TranslatedCondition": [
+                {
+                    "Condition": "D",
+                    "Translated": "Disponível"
+                },
+                {
+                    "Condition": "Q",
+                    "Translated": "Quebra"
+                },
+                {
+                    "Condition": "R",
+                    "Translated": "Retenção"
+                },
+                {
+                    "Condition": "T",
+                    "Translated": "Trânsito"
+                }
+            ]
+        },
+        {
+            "Field": "TP_Modal",
+            "TranslatedCondition": [
+                {
+                    "Condition": "H",
+                    "Translated": "Hidroviário"
+                },
+                {
+                    "Condition": "F",
+                    "Translated": "Ferroviário"
+                },
+                {
+                    "Condition": "R",
+                    "Translated": "Rodoviário"
+                }
+            ]
+        }
+    ]
+}
