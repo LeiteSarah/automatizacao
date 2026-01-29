@@ -1,4 +1,5 @@
 import os
+import time
 import pandas as pd
 from pathlib import Path
 from datetime import datetime
@@ -13,10 +14,10 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
+warnings.filterwarnings("ignore", category=FutureWarning, message="The behavior of DataFrame concatenation with empty or all-NA entries is deprecated.*")
 warnings.filterwarnings("ignore", category=UserWarning, module="openpyxl")
 warnings.filterwarnings("ignore", category=FutureWarning, module="openpyxl")
 colorama.init(autoreset=True)
-
 
 # Configuração do logging com cores
 class ColoredFormatter(logging.Formatter):
@@ -55,27 +56,25 @@ file_handler.setFormatter(logging.Formatter(
 logger.addHandler(console_handler)
 logger.addHandler(file_handler)
 
-prefix = "RelPrecificacaoDeContratos"
-PASTA_RELATORIOS = Path(os.getenv("PASTA_DESTINO_DOWNLOAD"))
-
-
+PREFIX = "RelPrecificacaoDeContratos"
 
 # Configuração de constantes
-PASTA_ENTRADA = Path(os.getenv("PASTA_ENTRADA_PRECI"))
-PASTA_SAIDA = Path(os.getenv("PASTA_SAIDA_PRECI"))
+PASTA_BASE_PRECI = Path(os.getenv("PASTA_BASE_PRECI"))
 NOME_ARQUIVO_SAIDA = "RelPrecificacao22.xlsx"
 ARQUIVO_CONFERENCIA = Path(os.getenv("ARQUIVO_CONFERENCIA_PRECI"))
+PASTA_ENTRADA_PRECI = Path(os.getenv("PASTA_ENTRADA_PRECI"))
 
-count = 1
-for file in PASTA_RELATORIOS.glob(f"{prefix}*.xlsx"):
-    file = Path(file.rename(PASTA_RELATORIOS / f'Precificacao{count}.xlsx'))
-    count += 1
-    logger.info(file)
-    shutil.copy2(file, PASTA_ENTRADA)
-
-# Conferência de coenrência do relatório atual
-df_conferencia = pd.read_excel(ARQUIVO_CONFERENCIA, engine="openpyxl")
-contagem_linhas_ontem = len(df_conferencia)
+def renomear_e_mover_arquivos():
+    count = 1
+    for file in PASTA_ENTRADA_PRECI.glob(f"{PREFIX}*.xlsx"):
+        novo_nome = f'Precificacao{count}.xlsx'
+        novo_caminho = PASTA_BASE_PRECI / novo_nome
+        try:
+            shutil.move(file, novo_caminho)
+            logger.info(f"Arquivo {file.name} movido para {novo_caminho.name}")
+            count += 1
+        except Exception as e:
+            logger.error(f"Erro ao mover arquivo {file.name}: {e}")
 
 def compilar_relatorios(pasta_entrada, arquivo_saida):
     pd.set_option('future.no_silent_downcasting', True)
@@ -139,26 +138,40 @@ def compilar_relatorio_precificacao():
     print(f"⏰ Iniciado em: {datetime.now().strftime('%d/%m/%Y às %H:%M:%S')}")
     
     # Validação de diretórios
-    logger.info(f"📂 Pasta de entrada: {PASTA_ENTRADA}")
-    logger.info(f"📁 Pasta de saída: {PASTA_SAIDA}")
+    logger.info(f"📂 Pasta de entrada: {PASTA_ENTRADA_PRECI}")
+    logger.info(f"📁 Pasta de saída: {PASTA_BASE_PRECI}")
     
-    if not PASTA_ENTRADA.exists():
-        logger.error(f"❌ Pasta de entrada não encontrada: {PASTA_ENTRADA}")
+    if not PASTA_ENTRADA_PRECI.exists():
+        logger.error(f"❌ Pasta de entrada não encontrada: {PASTA_ENTRADA_PRECI}")
         input("\nPressione Enter para sair...")
         return
     
-    if not PASTA_SAIDA.exists():
-        logger.warning(f"⚠️ Pasta de saída não existe. Criando: {PASTA_SAIDA}")
+    if not PASTA_BASE_PRECI.exists():
+        logger.warning(f"⚠️ Pasta de saída não existe. Criando: {PASTA_BASE_PRECI}")
         try:
-            PASTA_SAIDA.mkdir(parents=True, exist_ok=True)
+            PASTA_BASE_PRECI.mkdir(parents=True, exist_ok=True)
             logger.info("✅ Pasta de saída criada com sucesso")
         except Exception as e:
             logger.error(f"❌ Erro ao criar pasta de saída: {e}")
             input("\nPressione Enter para sair...")
             return
     
+    # Renomear e mover arquivos
+    renomear_e_mover_arquivos()
+
+    # Conferência de coerência do relatório atual
+    try:
+        df_conferencia = pd.read_excel(ARQUIVO_CONFERENCIA, engine="openpyxl")
+        contagem_linhas_ontem = len(df_conferencia)
+    except Exception as e:
+        logger.error(f"❌ Erro ao ler arquivo de conferência: {e}")
+        input("\nPressione Enter para sair...")
+        return
+
     # Lista todos os arquivos Excel na pasta de entrada
-    arquivos_excel = list(PASTA_ENTRADA.glob("*.xlsx"))
+    arquivos_excel = [
+       arquivo for arquivo in PASTA_BASE_PRECI.glob("*.xlsx") if arquivo != ARQUIVO_CONFERENCIA
+    ]
     
     if not arquivos_excel:
         logger.warning("⚠️ Nenhum arquivo Excel encontrado na pasta de entrada.")
@@ -254,7 +267,7 @@ def compilar_relatorio_precificacao():
         logger.warning("⚠️ Coluna 'Id. Fixação' não encontrada. Duplicatas não foram removidas.")
     
     # Salva o resultado
-    arquivo_saida = PASTA_SAIDA / NOME_ARQUIVO_SAIDA
+    arquivo_saida = PASTA_BASE_PRECI / NOME_ARQUIVO_SAIDA
     logger.info("💾 Salvando relatório compilado...")
     
     with tqdm(
@@ -268,7 +281,7 @@ def compilar_relatorio_precificacao():
     logger.info(f"✅ Relatório salvo: {arquivo_saida.name} ({len(df_compilado):,} linhas)")
     
     # Verifica se existe um relatório anterior para comparação
-    arquivo_anterior = PASTA_SAIDA / "RelPrecificacao22.xlsx"
+    arquivo_anterior = PASTA_BASE_PRECI / "RelPrecificacao22.xlsx"
     if arquivo_anterior.exists():
         try:
             logger.info("🔍 Comparando com relatório anterior...")
@@ -303,9 +316,8 @@ def compilar_relatorio_precificacao():
     print(f"📁 Arquivo salvo em: {Fore.YELLOW}{arquivo_saida}{Style.RESET_ALL}")
     print(f"📊 Total de linhas finais: {Fore.CYAN}{len(df_compilado):,}{Style.RESET_ALL}")
     print(f"⏰ Concluído em: {datetime.now().strftime('%d/%m/%Y às %H:%M:%S')}")
-    
 
-    for item in PASTA_ENTRADA.glob(f"Precificacao*.xlsx"):
+    for item in PASTA_BASE_PRECI.glob(f"Precificacao*.xlsx"):
         print(f"Excluindo arquivo da base: {Fore.CYAN}{item}{Style.RESET_ALL}")
         item.unlink()
 
@@ -315,7 +327,6 @@ def compilar_relatorio_precificacao():
 if __name__ == "__main__":
     try:
         compilar_relatorio_precificacao()
-
     except KeyboardInterrupt:
         print(f"\n{Fore.YELLOW}⚠️ Operação cancelada pelo usuário{Style.RESET_ALL}")
     except Exception as e:
