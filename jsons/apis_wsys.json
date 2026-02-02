@@ -7,5 +7,6 @@
     "rel_travamento_cambio": "https://wsys.chsinc.com/api/financeiro/reltravamentocambio/report",
     "rel_cif_transbordo": "https://wsys.chsinc.com/api/graos/relciftransbordotrocaantecipada/report",
     "rel_compl_devolucao{safra}": "https://wsys.chsinc.com/api/faturamento/complementodevolucao/getReport",
-    "rel_desembarque_conf_{safra}": "https://wsys.chsinc.com/api/logistica/estoquetransito/gerarPlanilhaExportNotasDesembarque"
+    "rel_desembarque_conf_{safra}": "https://wsys.chsinc.com/api/logistica/estoquetransito/gerarPlanilhaExportNotasDesembarque",
+    "rel_listagem_recebimentos": "https://wsys.chsinc.com/api/graos/rellistagemrecebimento/report"
 }

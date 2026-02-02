@@ -29,6 +29,7 @@ LOG_FILE = LOG_DIR / "processamento.log"
 PASTA_ORIGEM = Path(os.getenv("PASTA_DESTINO_DOWNLOAD"))
 PASTA_DESTINO = Path(os.getenv("PASTA_RELATORIOS_GERAL"))
 BASE_CIF = Path(PASTA_DESTINO / "Base CIF - Troca Antecipada")
+BASE_RECEBIMENTO = Path(PASTA_DESTINO / "Listagem Recebimentos")
 BASE_DESEMBARQUE = Path(PASTA_DESTINO / "Base Desembarque & Conferencia\\Desembarque em trânsito")
 
 EXTENSAO = ".xlsx"
@@ -155,7 +156,7 @@ def listar_arquivos_origem(pasta_origem: Path, extensao: str = EXTENSAO) -> List
 def processar_arquivos(pasta_origem: Path = PASTA_ORIGEM,
                        pasta_destino: Path = PASTA_DESTINO,
                        base_cif: Path = BASE_CIF,
-                    #    pasta_onelake: Path = PASTA_ONELAKE,
+                       base_rcebimento: Path = BASE_RECEBIMENTO,
                        linhas_min: int = DEFAULT_MIN_ROWS) -> Tuple[int, int, int]:
     """
     Processa arquivos baseando-se nos prefixos carregados do CONFIG_FILE.
@@ -196,6 +197,9 @@ def processar_arquivos(pasta_origem: Path = PASTA_ORIGEM,
         if prefixo_encontrado == "rel_cif_transbordo":
             nome_final = config[prefixo_encontrado]
             destino = base_cif / nome_final
+        elif prefixo_encontrado == "rel_listagem_recebimentos":
+            nome_final = config[prefixo_encontrado]
+            destino = base_rcebimento / nome_final
         else:
             nome_final = config[prefixo_encontrado]
             destino = pasta_destino / nome_final
@@ -407,7 +411,7 @@ def main():
             return
 
     # Processamento principal
-    proc, ign, err = processar_arquivos(PASTA_ORIGEM, PASTA_DESTINO, BASE_CIF, DEFAULT_MIN_ROWS)
+    proc, ign, err = processar_arquivos(PASTA_ORIGEM, PASTA_DESTINO, BASE_CIF, BASE_RECEBIMENTO, DEFAULT_MIN_ROWS)
 
     # Processamento de desembarque
     desp_sucessos, desp_falhas = executar_desembarque(prefixo="rel_desembarque_conf",

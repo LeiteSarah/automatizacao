@@ -1,5 +1,6 @@
 import os
 import datetime
+from dateutil.relativedelta import relativedelta
 import logging
 from pathlib import Path
 import warnings
@@ -21,7 +22,12 @@ warnings.filterwarnings("ignore", category=pl.exceptions.PolarsWarning)
 
 load_dotenv()
 
-DATA_ATUAL = datetime.date.today().isoformat()
+DATA_ATUAL_FORMAT = datetime.date.today() 
+DATA_INICIAL_FORMAT = DATA_ATUAL_FORMAT - relativedelta(months=3) 
+
+DATA_ATUAL = DATA_ATUAL_FORMAT.isoformat() 
+DATA_INICIAL = DATA_INICIAL_FORMAT.isoformat()
+
 PASTA_DESTINO_EXTRACAO = Path(os.getenv("PASTA_DESTINO_DOWNLOAD"))
 PASTA_DESTINO_CSV = Path(os.getenv("PASTA_RELATORIOS_GERAL_CSV"))
 
@@ -913,6 +919,216 @@ def main():
     "ST_Registro": "",
     "Nr_Contrato": None
     }
+    )
+
+    # Listagem de Recebimentos
+    logger.info("Processando Relatório Listagem de Recebimentos")
+    usar_api(
+            file_name="rel_listagem_recebimentos.xlsx",
+            url_api="https://wsys.chsinc.com/api/graos/rellistagemrecebimento/report",
+            payload_api=
+            {
+                "DT_Inicio": "2025-12-01",
+                "DT_Final": DATA_ATUAL,
+                "ST_Registro": "",
+                "CD_Produto": "",
+                "CD_Contratante": "",
+                "CD_Local": "",
+                "Tp_Pesagem": "",
+                "Login_PsBruto": "",
+                "browserLanguage": "pt-BR",
+                "Output": "xlsx",
+                "ColumnsReport": [
+                    {
+                        "column": "GRAOS.RELLISTAGEMRECEBIMENTOS.LABEL.TP_MOVIMENTO",
+                        "description": "Movimento"
+                    },
+                    {
+                        "column": "GRAOS.RELLISTAGEMRECEBIMENTOS.LABEL.NM_EMPRESA",
+                        "description": "Empresa"
+                    },
+                    {
+                        "column": "GRAOS.RELLISTAGEMRECEBIMENTOS.LABEL.DS_PRODUTO",
+                        "description": "Produto"
+                    },
+                    {
+                        "column": "GRAOS.RELLISTAGEMRECEBIMENTOS.LABEL.PLACACARRETA",
+                        "description": "Placa Carreta"
+                    },
+                    {
+                        "column": "GRAOS.RELLISTAGEMRECEBIMENTOS.LABEL.DS_LOCAL",
+                        "description": "Local"
+                    },
+                    {
+                        "column": "GRAOS.RELLISTAGEMRECEBIMENTOS.LABEL.DT_BRUTO",
+                        "description": "Data Bruto"
+                    },
+                    {
+                        "column": "GRAOS.RELLISTAGEMRECEBIMENTOS.LABEL.NR_LANCTOFISCAL",
+                        "description": "Nr. Lancto. Fiscal"
+                    },
+                    {
+                        "column": "GRAOS.RELLISTAGEMRECEBIMENTOS.LABEL.NR_NOTAFISCAL",
+                        "description": "Nota Fiscal"
+                    },
+                    {
+                        "column": "GRAOS.RELLISTAGEMRECEBIMENTOS.LABEL.NR_SERIE",
+                        "description": "Série"
+                    },
+                    {
+                        "column": "GRAOS.RELLISTAGEMRECEBIMENTOS.LABEL.NR_NOTAPRODUTOR",
+                        "description": "NF Produtor"
+                    },
+                    {
+                        "column": "GRAOS.RELLISTAGEMRECEBIMENTOS.LABEL.PS_BRUTO",
+                        "description": "Peso Bruto"
+                    },
+                    {
+                        "column": "GRAOS.RELLISTAGEMRECEBIMENTOS.LABEL.PS_TARA",
+                        "description": "Peso Tara"
+                    },
+                    {
+                        "column": "GRAOS.RELLISTAGEMRECEBIMENTOS.LABEL.PS_BALANCA",
+                        "description": "Peso Balança"
+                    },
+                    {
+                        "column": "GRAOS.RELLISTAGEMRECEBIMENTOS.LABEL.PS_DIFERENCA",
+                        "description": "Peso Diferença"
+                    },
+                    {
+                        "column": "GRAOS.RELLISTAGEMRECEBIMENTOS.LABEL.QTD_RATEIOLIQ",
+                        "description": "Qtd. Rateio"
+                    },
+                    {
+                        "column": "GRAOS.RELLISTAGEMRECEBIMENTOS.LABEL.NR_CONTRATO",
+                        "description": "Contrato"
+                    },
+                    {
+                        "column": "GRAOS.RELLISTAGEMRECEBIMENTOS.LABEL.NM_CONTRATANTE",
+                        "description": "Contratante"
+                    },
+                    {
+                        "column": "GRAOS.RELLISTAGEMRECEBIMENTOS.LABEL.INSC_ESTADUAL",
+                        "description": "IE"
+                    },
+                    {
+                        "column": "GRAOS.RELLISTAGEMRECEBIMENTOS.LABEL.LOGIN_PSBRUTO",
+                        "description": "Usuário"
+                    },
+                    {
+                        "column": "GRAOS.RELLISTAGEMRECEBIMENTOS.LABEL.ID_TICKET",
+                        "description": "Ticket"
+                    },
+                    {
+                        "column": "GRAOS.RELLISTAGEMRECEBIMENTOS.LABEL.GMO",
+                        "description": "GMO"
+                    },
+                    {
+                        "column": "GRAOS.RELLISTAGEMRECEBIMENTOS.MESSAGES.DADOS_INEXISTENTES",
+                        "description": "Não foram encontrados dados para os filtros informados."
+                    },
+                    {
+                        "column": "GRAOS.RELLISTAGEMRECEBIMENTOS.TITLE.CARD",
+                        "description": "Listagem de Recebimentos"
+                    },
+                    {
+                        "column": "GRAOS.RELLISTAGEMRECEBIMENTOS.LABEL.DADOS_GERAIS",
+                        "description": "Dados Gerais"
+                    },
+                    {
+                        "column": "GLOBAL.LABEL.SAIDA",
+                        "description": "Saída"
+                    },
+                    {
+                        "column": "GLOBAL.LABEL.ENTRADA",
+                        "description": "Entrada"
+                    },
+                    {
+                        "column": "GRAOS.RELLISTAGEMRECEBIMENTOS.LABEL.DECLARADO",
+                        "description": "Declarado"
+                    },
+                    {
+                        "column": "GRAOS.RELLISTAGEMRECEBIMENTOS.LABEL.CONVENCIONAL",
+                        "description": "Convencional"
+                    },
+                    {
+                        "column": "GRAOS.RELLISTAGEMRECEBIMENTOS.LABEL.PARTICIPANTE",
+                        "description": "Participante"
+                    },
+                    {
+                        "column": "GRAOS.RELLISTAGEMRECEBIMENTOS.LABEL.TESTADO",
+                        "description": "Testado"
+                    },
+                    {
+                        "column": "GRAOS.RELLISTAGEMRECEBIMENTOS.LABEL.NEGATIVO",
+                        "description": "Negativo"
+                    },
+                    {
+                        "column": "GRAOS.RELLISTAGEMRECEBIMENTOS.LABEL.NF_APLICACAO_CHAVEACESSO",
+                        "description": "Chave Acesso NF Aplicação"
+                    },
+                    {
+                        "column": "GRAOS.RELLISTAGEMRECEBIMENTOS.LABELDT_EMISSAO",
+                        "description": "Data Emissão"
+                    },
+                    {
+                        "column": "GRAOS.RELLISTAGEMRECEBIMENTOS.LABEL.CD_PRODUTO",
+                        "description": "Produto"
+                    },
+                    {
+                        "column": "GRAOS.RELLISTAGEMRECEBIMENTOS.LABEL.CD_EMPRESA",
+                        "description": "Empresa"
+                    },
+                    {
+                        "column": "GRAOS.RELLISTAGEMRECEBIMENTOS.LABEL.TRANSPORTADOR",
+                        "description": "Transportador"
+                    },
+                    {
+                        "column": "GRAOS.RELLISTAGEMRECEBIMENTOS.LABEL.LOCAL_DESCARGA",
+                        "description": "Local Descarga"
+                    },
+                    {
+                        "column": "GRAOS.RELLISTAGEMRECEBIMENTOS.LABEL.CNPJ_CPF",
+                        "description": "CNPJ/CPF"
+                    },
+                    {
+                        "column": "GRAOS.RELLISTAGEMRECEBIMENTOS.LABEL.TP_FRETE",
+                        "description": "Tipo Frete"
+                    },
+                    {
+                        "column": "GRAOS.RELLISTAGEMRECEBIMENTOS.LABEL.PS_DESCONTO_PAG",
+                        "description": "Peso Desconto Pag."
+                    },
+                    {
+                        "column": "GRAOS.RELLISTAGEMRECEBIMENTOS.LABEL.NF_APLICACAO_VL_SUBTOTAL",
+                        "description": "Vl. Subtotal NF Aplicação"
+                    },
+                    {
+                        "column": "GRAOS.RELLISTAGEMRECEBIMENTOS.LABEL.NF_APLICACAO_VL_UNIT",
+                        "description": "Vl. Unit. NF Aplicação"
+                    },
+                    {
+                        "column": "GRAOS.RELLISTAGEMRECEBIMENTOS.LABEL.NF_APLICACAO_CFOP",
+                        "description": "CFOP NF Aplicação"
+                    },
+                    {
+                        "column": "GRAOS.RELLISTAGEMRECEBIMENTOS.LABEL.NM_DEPOSITANTE",
+                        "description": "Depositante"
+                    },
+                    {
+                        "column": "GRAOS.RELLISTAGEMRECEBIMENTOS.LABEL.IE_DEPOSITANTE",
+                        "description": "IE Depositante"
+                    },
+                    {
+                        "column": "GRAOS.RELLISTAGEMRECEBIMENTOS.LABEL.CD_DEPOSITANTE",
+                        "description": "Código Depositante"
+                    },
+                    {
+                        "column": "GRAOS.RELLISTAGEMRECEBIMENTOS.LABEL.PS_NOTAFISCAL",
+                        "description": "Peso Nota Fiscal"
+                    }
+                ]
+            }
     )
 
     # Notas Fiscais
